@@ -17,11 +17,11 @@ rev = "v4.36.0"
 # Shared Rupert definitions, Cayley bounds and icosahedral geometry.
 [[lean_lib]]
 name = "Nopert"
-globs = ["Nopert", "Noperthedron.+", "Cayley.+", "SmallerNopert.+"]
+globs = ["Nopert", "Noperthedron.+", "Cayley.+", "Icosahedral.+"]
 
 [[lean_lib]]
 name = "Rhombicosidodecahedron"
-globs = ["Rhombicosidodecahedron", "SmallerNopertKernel.+"]
+globs = ["Rhombicosidodecahedron", "RID.+", "RIDKernel.+"]
 
 [[lean_lib]]
 name = "DeltoidalHexecontahedron"

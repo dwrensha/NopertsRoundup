@@ -8,7 +8,7 @@ Noperthedron's snub dodecahedron work. -/
 @[expose] public section
 namespace SnubDodecahedron
 open IcoChiral
-open SmallerNopert (phi rot)
+open Icosahedral (phi rot)
 noncomputable section
 set_option maxHeartbeats 0
 set_option maxRecDepth 10000

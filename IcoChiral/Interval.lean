@@ -2,10 +2,10 @@ module
 public import IcoChiral.Reduction
 
 /-! Enclose the exact seeds and their rotated vertices with outward
-rounding. Adapted from SmallerNopert.RID.Check and Interval. -/
+rounding. Uses a finer scale than Icosahedral.Contact.Interval. -/
 @[expose] public section
 namespace IcoChiral
-open SmallerNopert
+open Icosahedral
 def unit : Int := 10^30
 
 structure I where

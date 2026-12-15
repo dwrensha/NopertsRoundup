@@ -1,13 +1,13 @@
 module
 
 public import Deltoidal.Geometry
-public import SmallerNopert.Shadow
+public import Icosahedral.Shadow
 public import Cayley.Soundness.Moves
 public import Cayley.Soundness.Pose
 
 @[expose] public section
 
-namespace SmallerNopert.DH
+namespace Icosahedral.DH
 open Noperthedron Real
 open Cayley (RxPi RxPi_mem_SO3 ZR screen screen_mul screen_apply)
 open scoped Matrix
@@ -78,6 +78,6 @@ theorem rupPair_inner_halfturn {Ro Ri : Matrix (Fin 3) (Fin 3) ℝ}
   unfold RupPair at *
   rwa [shadow_halfturn]
 
-end SmallerNopert.DH
+end Icosahedral.DH
 
 end

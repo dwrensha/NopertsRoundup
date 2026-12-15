@@ -69,7 +69,7 @@ def check():
     phi = xi * xi * xi + 2 * xi * xi - 1
     assert not any(phi * phi - phi - 1)
 
-    data = (ROOT / "SmallerNopert/GeometryData.lean").read_text()
+    data = (ROOT / "Icosahedral/RotationData.lean").read_text()
     table = data.split("def groupData")[1].split("def gZ")[0]
     entries = [int(a) + int(b) * (2 * phi - 1)
                for a, b in re.findall(r"⟨(-?\d+), (-?\d+)⟩", table)]

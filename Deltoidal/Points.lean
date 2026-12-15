@@ -5,7 +5,7 @@ module
 /-! Generated rational endpoint data; the matching identities are proved
 separately. Vertex entries are scaled by 132 * denominator. -/
 
-namespace SmallerNopert.DH.Points
+namespace Icosahedral.DH.Points
 
 def denominator : Int := 16777216
 def lower : Int := 37514995
@@ -26,6 +26,6 @@ def coord (upper : Bool) (axis s : Nat) : Int :=
 def vertex (upper : Bool) (s : Nat) : Int × Int × Int :=
   (coord upper 0 s, coord upper 1 s, coord upper 2 s)
 
-end SmallerNopert.DH.Points
+end Icosahedral.DH.Points
 
 end

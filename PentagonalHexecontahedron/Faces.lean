@@ -12,7 +12,7 @@ vertices determine the plane. Rotating transports these facts to all 92 poles.
 
 namespace PentagonalHexecontahedron
 open IcoChiral Matrix
-open SmallerNopert (phi rot inverseIndex rot_inverse)
+open Icosahedral (phi rot inverseIndex rot_inverse)
 open SnubDodecahedron (seed seedI seed_has xi xi_pos)
 noncomputable section
 
@@ -30,14 +30,14 @@ private theorem adjoint (i : Fin 60) (x y : ℝ³) :
   rw [dotProduct_comm _ (WithLp.ofLp y), dotProduct_mulVec, dotProduct_comm]
 
 private theorem vertex_zero : SnubDodecahedron.vertex 0 = seed := by
-  have h : rot 0 = 1 := SmallerNopert.rot_identity
+  have h : rot 0 = 1 := Icosahedral.rot_identity
   simp [SnubDodecahedron.vertex, h]
 
 private theorem vertex54 : SnubDodecahedron.vertex 54 = !₂[-seed 0,-seed 1,xi] := by
   ext k
   fin_cases k <;>
-    norm_num [SnubDodecahedron.vertex, rot, SmallerNopert.gZ, SmallerNopert.groupData,
-      SmallerNopert.evalM, SmallerNopert.Golden.valHom, Zsqrtd.toReal_apply,
+    norm_num [SnubDodecahedron.vertex, rot, Icosahedral.gZ, Icosahedral.groupData,
+      Icosahedral.evalM, Icosahedral.Golden.valHom, Zsqrtd.toReal_apply,
       RingHom.mapMatrix_apply, toLpLin_apply, mulVec, dotProduct, Fin.sum_univ_three,
       show seed 2 = xi from rfl] <;> ring
 
@@ -66,7 +66,7 @@ private theorem incident (j : Fin 3) (i : Fin 60) (hi : i ∈ face j) :
   · subst j; exact first_face i hi
   have fixed : ∀ (k : Fin 3), k ≠ 0 → ∀ l ∈ face k, Same k (inverseIndex l) 0 := by
     decide +kernel
-  have h0 : rot 0 = 1 := SmallerNopert.rot_identity
+  have h0 : rot 0 = 1 := Icosahedral.rot_identity
   rw [SnubDodecahedron.vertex, adjoint, same_pole (fixed j hj i hi), h0]
   simp only [toLpLin_apply, one_mulVec, WithLp.toLp_ofLp]
   fin_cases j
@@ -128,7 +128,7 @@ public theorem supporting_face {Y : ℝ³} (hY : Y ∈ vertices) :
       (rot g).toEuclideanLin X ⬝ᵥ (rot g).toEuclideanLin (pole j) = X ⬝ᵥ pole j := by
     rw [adjoint, rot_inverse]
     simp only [toLpLin_apply, WithLp.ofLp_toLp, mulVec_mulVec,
-      Cayley.SO3_transpose_mul (SmallerNopert.rot_mem_SO3 g), one_mulVec]
+      Cayley.SO3_transpose_mul (Icosahedral.rot_mem_SO3 g), one_mulVec]
   constructor
   · intro X hX
     change X ∈ (SnubDodecahedron.vertices : Set ℝ³) at hX
@@ -141,7 +141,7 @@ public theorem supporting_face {Y : ℝ³} (hY : Y ∈ vertices) :
     · exact (off_face j i hi).le
   · refine ⟨rows j * (rot g)ᵀ, ?_, ?_⟩
     · have hg := (Matrix.mem_specialOrthogonalGroup_iff.mp
-        (SmallerNopert.rot_mem_SO3 g)).2
+        (Icosahedral.rot_mem_SO3 g)).2
       rw [det_mul, det_transpose, hg, mul_one]
       exact (independent j).ne'
     · intro k

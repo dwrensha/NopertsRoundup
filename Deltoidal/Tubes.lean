@@ -2,8 +2,8 @@ module
 public import Deltoidal.Caps
 @[expose] public section
 
-namespace SmallerNopert.DH.Local
-open RID Matrix Cayley Cayley.Pack Noperthedron
+namespace Icosahedral.DH.Local
+open Icosahedral.Contact Matrix Cayley Cayley.Pack Noperthedron
 open scoped Matrix
 noncomputable section
 
@@ -112,5 +112,5 @@ theorem tube (ok : Checked) (m i : Nat) (hm : 8 ≤ m ∧ m < 12) (hi : i < 3)
     (by omega) hr (ray_look look view_eq) f
 
 end
-end SmallerNopert.DH.Local
+end Icosahedral.DH.Local
 end

@@ -2,8 +2,8 @@ module
 public import Deltoidal.LocalCheck
 
 @[expose] public section
-namespace SmallerNopert.DH.Local
-open RID
+namespace Icosahedral.DH.Local
+open Icosahedral.Contact
 
 /-- Lower and upper slopes in thousandths, then inverse radius. -/
 def limits (m : Nat) : Int × Int × Int × Int :=
@@ -29,5 +29,5 @@ def root (m i j : Nat) :=
 
 def Complete (m : Nat) : Prop := ∀ i : Fin 6, ∀ j : Fin 3, Certified m (root m i j)
 
-end SmallerNopert.DH.Local
+end Icosahedral.DH.Local
 end

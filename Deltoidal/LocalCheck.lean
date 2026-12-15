@@ -1,8 +1,8 @@
 module
 public import Deltoidal.Contact
 @[expose] public section
-namespace SmallerNopert.DH.Local
-open RID Matrix
+namespace Icosahedral.DH.Local
+open Icosahedral.Contact Matrix
 open scoped Matrix
 
 def height (m : Nat) : I := if m < 8 then ⟨0,-(-unit/20)⟩ else pt 1
@@ -12,12 +12,12 @@ def supportI (m : Nat) (p : Box) (w : Test I) : Bool :=
   decide (0 < (f w.top).lo) && w.neighbors.all fun g => decide (0 ≤ (f g).lo)
 
 def rest (m : Nat) (p : Box) (f : Gap I) :=
-  RID.lin p f.a*p.a + RID.lin p f.b*p.b +
+  Icosahedral.Contact.lin p f.a*p.a + Icosahedral.Contact.lin p f.b*p.b +
     p.s*(quad p f.base + height m*(quad p f.a*p.a + quad p f.b*p.b))
 
 def bound (m : Nat) (p : Box) (f : Gap I) :=
   f.base.c + height m*(f.a.c*p.a + f.b.c*p.b +
-    p.s*(RID.lin p f.base + height m*rest m p f))
+    p.s*(Icosahedral.Contact.lin p f.base + height m*rest m p f))
 
 /-- Two base linear forms with opposite z-coefficients. Their positive
 combination cancels the first variation exactly. -/
@@ -64,5 +64,5 @@ def check (m : Nat) (ts : List (Test I)) (p : Box) : Tree → Bool
 
 def Certified (m : Nat) (p : Box) : Prop := ∃ ws t, check m (tests m ws) p t = true
 
-end SmallerNopert.DH.Local
+end Icosahedral.DH.Local
 end

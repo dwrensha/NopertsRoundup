@@ -1,9 +1,10 @@
 module
 public import Deltoidal.Bridge
 public import Deltoidal.Standard
+public import Icosahedral.PackedDomainSound
 
 @[expose] public section
-namespace SmallerNopert.DH
+namespace Icosahedral.DH
 open Cayley Cayley.K Cayley.Pack
 
 theorem cover (done : Local.Checked) {b : KBox} (hb : Inv b) (hk : b.chart = 0)
@@ -46,5 +47,5 @@ theorem sound (done : Local.Checked) (roots : ∀ f < 6, Certified (globalRoot f
   have hb := globalRoot_inv f hf
   exact cover done hb rfl (roots f hf) _ (kpt_mem_pts hb ht)
 
-end SmallerNopert.DH
+end Icosahedral.DH
 end

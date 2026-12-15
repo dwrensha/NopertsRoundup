@@ -6,7 +6,7 @@ public import Cayley.Soundness.Pose
 in the reduced chamber. No central symmetry or reflection is used. -/
 @[expose] public section
 namespace IcoChiral
-open Cayley Matrix SmallerNopert
+open Cayley Matrix Icosahedral
 open SnubCube (score)
 open scoped Matrix RealInnerProductSpace
 noncomputable section

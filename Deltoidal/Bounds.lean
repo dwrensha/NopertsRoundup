@@ -2,8 +2,8 @@ module
 public import Deltoidal.LocalCheck
 
 @[expose] public section
-namespace SmallerNopert.DH.Local
-open RID
+namespace Icosahedral.DH.Local
+open Icosahedral.Contact
 noncomputable section
 
 variable {m : Nat} {p : Box} {v : Params ℝ} {h : ℝ}
@@ -89,5 +89,5 @@ theorem turn_has (m : Nat) (hv : InBox p v) :
        (b.mul (((enclose_has f.zz).mul x).add ((enclose_has f.c).mul y)))))
 
 end
-end SmallerNopert.DH.Local
+end Icosahedral.DH.Local
 end

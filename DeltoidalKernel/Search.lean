@@ -10,8 +10,8 @@ at a violated inequality. Floating point guides the search. Every proposed
 integer normal goes through the kernel checker.
 -/
 
-namespace SmallerNopert.DH.Search
-open SmallerNopert.Sep Cayley.K
+namespace Icosahedral.DH.Search
+open Icosahedral.Sep Cayley.K
 
 structure V where
   x : Float
@@ -110,4 +110,4 @@ public def witness (b : KBox) (i : Nat) : Option (Normal × Normal) := do
   let c := box b
   return Prod.mk (← propose c i 1) (← propose c i (-1))
 
-end SmallerNopert.DH.Search
+end Icosahedral.DH.Search

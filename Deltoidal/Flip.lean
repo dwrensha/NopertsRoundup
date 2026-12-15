@@ -1,10 +1,9 @@
 module
 public import Deltoidal.Normalize
-public import SmallerNopert.RID.Frame
 
 @[expose] public section
-namespace SmallerNopert.DH.Local
-open RID Matrix Cayley Noperthedron
+namespace Icosahedral.DH.Local
+open Icosahedral.Contact Matrix Cayley Noperthedron
 open scoped Matrix
 noncomputable section
 
@@ -75,7 +74,7 @@ theorem pin_eq (i : Nat) (hi : i < 3) :
   rw [Q_half,inv_smul_eq_iff₀ (pin_norm i hi)]
   ext j k
   interval_cases i <;> fin_cases j <;> fin_cases k <;>
-    norm_num [ev,pin,applyVec,center,entry,golden,dotProduct,Fin.sum_univ_three,map_ofNat] <;>
+    norm_num [ev,pin,applyVec,center,evalM_apply,golden,dotProduct,Fin.sum_univ_three,map_ofNat] <;>
     ring_nf <;> simp only [five,five3] <;> ring
 
 theorem cartesian (m : Nat) (hw : wall m = false) (d : V) :
@@ -95,14 +94,14 @@ theorem components (m : Nat) (d : V) (hd : d ⬝ᵥ d ≤ (1/20:ℝ)^2) :
     ∃ u : V, (∀ i, |u i| ≤ 1/20) ∧ dir m (u 0) (u 1) (u 2) = d := by
   cases hw : wall m
   · exact ⟨d,coord_bound d (by norm_num) hd,cartesian m hw d⟩
-  obtain ⟨x,y,z,rfl⟩ := RID.frame .diagonal d
+  obtain ⟨x,y,z,rfl⟩ := Icosahedral.Contact.frame .diagonal d
   refine ⟨![x,y,z],?_,?_⟩
   · apply coord_bound _ (by norm_num)
     simpa [dotProduct,Fin.sum_univ_three,pow_two] using
-      (RID.expand .diagonal x y z).trans hd
+      (Icosahedral.Contact.expand .diagonal x y z).trans hd
   · simp only [dir,J,K,N,hw,ite_true]
     rfl
 
 end
-end SmallerNopert.DH.Local
+end Icosahedral.DH.Local
 end

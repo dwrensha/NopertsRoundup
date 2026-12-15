@@ -1,10 +1,9 @@
 module
-public import SmallerNopert.RID.Sound
 public import Deltoidal.Bounds
 
 @[expose] public section
-namespace SmallerNopert.DH.Local
-open RID
+namespace Icosahedral.DH.Local
+open Icosahedral.Contact
 open Cayley Matrix Noperthedron
 noncomputable section
 
@@ -85,5 +84,5 @@ theorem sound (hc : Certified m p) (hv : InBox p v) (hh : (height m).Has h)
         · exact contact_sound hv hh z ok.1.2 h hR hr
 
 end
-end SmallerNopert.DH.Local
+end Icosahedral.DH.Local
 end

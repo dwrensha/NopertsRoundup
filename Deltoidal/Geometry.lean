@@ -6,7 +6,7 @@ public import Noperthedron.Rupert.Basic
 
 @[expose] public section
 
-namespace SmallerNopert.DH
+namespace Icosahedral.DH
 open scoped Matrix
 
 noncomputable def vertex (i : Fin 62) : ℝ³ :=
@@ -77,6 +77,6 @@ theorem rot_hull (i : Fin 60) : (rot i).toEuclideanLin '' hull = hull := by
       rot_orthogonal, Matrix.one_mulVec, WithLp.toLp_ofLp]
   rw [hull, LinearMap.image_convexHull, himage]
 
-end SmallerNopert.DH
+end Icosahedral.DH
 
 end

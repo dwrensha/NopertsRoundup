@@ -18,7 +18,7 @@ $$
 
 under the 60 rotations of the icosahedron. Lean proves that all 60
 points are distinct. The indexing below follows the
-[rotation table](../SmallerNopert/GeometryData.lean), with $P$ at index 0.
+[rotation table](../Icosahedral/RotationData.lean), with $P$ at index 0.
 
 ## Pentagonal hexecontahedron
 

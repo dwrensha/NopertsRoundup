@@ -1,10 +1,11 @@
 module
 public import Deltoidal.Check
-public import SmallerNopert.RID.Interval
+public import Icosahedral.Contact.Interval
+public import Icosahedral.Contact.Transfer
 
 @[expose] public section
-namespace SmallerNopert.DH
-open Cayley.K RID
+namespace Icosahedral.DH
+open Cayley.K Icosahedral.Contact
 
 /-- The three half-turn axes used near the threefold corner. -/
 def pin (i : Nat) : Fin 3 → Golden :=
@@ -69,5 +70,5 @@ theorem join (b : KBox) (d : Nat) (hd : Nat.blt d 5 = true)
   obtain ⟨x,hx⟩ := l
   obtain ⟨y,hy⟩ := r
   exact ⟨.split d x y, by simp [check,hd,hx,hy]⟩
-end SmallerNopert.DH
+end Icosahedral.DH
 end

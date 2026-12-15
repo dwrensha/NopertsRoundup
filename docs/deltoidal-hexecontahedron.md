@@ -3,7 +3,7 @@
 Run `lake build DeltoidalHexecontahedron` to check
 [`DeltoidalHexecontahedron.not_rupert`](../DeltoidalHexecontahedron.lean).
 The [underlying theorem](../DeltoidalKernel/Main.lean) is
-`SmallerNopert.DH.deltoidalHexecontahedron_not_rupert`.
+`Icosahedral.DH.deltoidalHexecontahedron_not_rupert`.
 
 ## From vertices to six boxes
 
@@ -18,8 +18,9 @@ rotations and a planar translation. Central symmetry eliminates the translation.
 If the inner shadow fits strictly at an offset, it fits at the opposite
 offset too. Convexity of the outer shadow's interior gives a fit at zero.
 
-The [reduction](../Deltoidal/Reduction.lean) uses the same 60 rotations as
-the [rhombicosidodecahedron proof](rhombicosidodecahedron.md).
+The [reduction](../Deltoidal/Reduction.lean) uses the same
+[60 rotations](../Icosahedral/Rotations.lean) as the
+[rhombicosidodecahedron proof](rhombicosidodecahedron.md).
 For φ = (1 + √5)/2 the outer viewing direction can be taken proportional
 to `(A, B, 1)` with `A, B ≥ 0` and `φ²A + φB ≤ 1`. The global boxes use
 stereographic coordinates, so the same view is proportional to

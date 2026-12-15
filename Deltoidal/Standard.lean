@@ -2,7 +2,7 @@ module
 public import Deltoidal.Geometry
 
 @[expose] public section
-namespace SmallerNopert.DH
+namespace Icosahedral.DH
 open Matrix
 open scoped Matrix
 noncomputable section
@@ -125,5 +125,5 @@ theorem standard_of_table (h : ¬ IsRupert vertices) : ¬ IsRupert deltoidalHexe
     Matrix.toLpLin_apply,Matrix.mulVec_mulVec,WithLp.ofLp_toLp] using inc
 
 end
-end SmallerNopert.DH
+end Icosahedral.DH
 end

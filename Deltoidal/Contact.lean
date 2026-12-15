@@ -1,12 +1,11 @@
 module
 public import Deltoidal.Transfer
 public import Deltoidal.Gap
-public import SmallerNopert.RID.Quat
-public import SmallerNopert.RID.Contact
+public import Icosahedral.Contact.Frame
 
 @[expose] public section
-namespace SmallerNopert.DH.Local
-open Matrix Cayley Noperthedron RID
+namespace Icosahedral.DH.Local
+open Matrix Cayley Noperthedron Icosahedral.Contact
 open scoped Matrix
 
 /-- Charts 0–1 at the twofold axis, 2–4 at the exceptional chamber wall view,
@@ -110,5 +109,5 @@ theorem gap_eval (m : Nat) (v : Params ℝ) (h : ℝ) (w : Contact) :
   ring
 
 end
-end SmallerNopert.DH.Local
+end Icosahedral.DH.Local
 end

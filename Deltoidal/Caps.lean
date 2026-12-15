@@ -1,9 +1,9 @@
 module
 public import Deltoidal.Flip
-public import SmallerNopert.ChamberOrbit
+public import Icosahedral.ChamberOrbit
 @[expose] public section
-namespace SmallerNopert.DH.Local
-open RID Matrix Cayley Noperthedron
+namespace Icosahedral.DH.Local
+open Icosahedral.Contact Matrix Cayley Noperthedron
 open scoped Matrix
 noncomputable section
 
@@ -133,5 +133,5 @@ theorem diagonal (ok : Checked) (hr : R ∈ SO3) (look : Looks R (slopeV A B))
     map_ofNat] <;> ring_nf <;> simp only [five,five3] <;> ring
 
 end
-end SmallerNopert.DH.Local
+end Icosahedral.DH.Local
 end

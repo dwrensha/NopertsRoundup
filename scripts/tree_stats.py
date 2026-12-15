@@ -74,8 +74,8 @@ def report(name, folder, charts=(), blocks=0):
 
 if __name__ == "__main__":
     print(f"{'Solid':28}   Nodes  Leaves Depth  Local Tree bytes  Global leaf types")
-    report("Rhombicosidodecahedron", "SmallerNopertKernel",
-           charts=["SmallerNopert/RID/Plan.lean"])
+    report("Rhombicosidodecahedron", "RIDKernel",
+           charts=["RID/Contact/Plan.lean"])
     report("Deltoidal hexecontahedron", "DeltoidalKernel",
            charts=(ROOT / "DeltoidalKernel").glob("Chart*.lean"))
     blocks = (ROOT / "SnubCube/Blocks.lean").read_text()

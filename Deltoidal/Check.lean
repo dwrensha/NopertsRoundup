@@ -1,11 +1,12 @@
 module
 public import Deltoidal.Points
 public import Deltoidal.Neighbors
-public import SmallerNopert.Separation.Tree
+public import Icosahedral.Separation.Check
+public import Icosahedral.PackedDomain
 
 @[expose] public section
-namespace SmallerNopert.DH
-open Cayley.K SmallerNopert.Sep
+namespace Icosahedral.DH
+open Cayley.K Icosahedral.Sep
 def endpoint (c : Cell) (s : Nat) (w : Normal) (upper : Bool) : Bool :=
   let S := Points.vertex upper s
   let T := Points.vertex upper w.top
@@ -29,5 +30,5 @@ def gap (b : KBox) (small : Bool) (s : Nat) (p q : Normal) : Bool :=
     viewTest c p.a p.b p.d && viewTest c (-q.a) (-q.b) (-q.d) &&
     valid c s p && valid c s q
 
-end SmallerNopert.DH
+end Icosahedral.DH
 end

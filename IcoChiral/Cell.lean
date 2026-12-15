@@ -1,12 +1,12 @@
 module
 public import IcoChiral.Cover
-public import SmallerNopert.Reduction
+public import Icosahedral.Reduction
 
 /-! Choosing a relative rotation of maximum trace gives twelve linear
 bounds in Cayley coordinates, from the twelve order-five neighbors. -/
 @[expose] public section
 namespace IcoChiral
-open Cayley Matrix SmallerNopert
+open Cayley Matrix Icosahedral
 noncomputable section
 set_option maxHeartbeats 3000000
 

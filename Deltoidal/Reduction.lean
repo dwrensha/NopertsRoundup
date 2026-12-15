@@ -1,12 +1,12 @@
 module
 
-public import SmallerNopert.Reduction
+public import Icosahedral.Reduction
 public import Deltoidal.Moves
 public import Cayley.Soundness.Reduction
 
 @[expose] public section
 
-namespace SmallerNopert.DH
+namespace Icosahedral.DH
 open Noperthedron Real
 open Cayley (outerRot cayV hp Hmat ZR RxPi)
 open scoped Matrix
@@ -154,6 +154,6 @@ theorem reduction (h : IsRupert vertices) :
         (Cayley.outerRot_mem_SO3 u v), Matrix.one_mul]
     rwa [← hb]
 
-end SmallerNopert.DH
+end Icosahedral.DH
 
 end

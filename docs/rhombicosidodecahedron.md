@@ -2,8 +2,8 @@
 
 Run `lake build Rhombicosidodecahedron` to check
 [`Rhombicosidodecahedron.not_rupert`](../Rhombicosidodecahedron.lean).
-The [underlying theorem](../SmallerNopertKernel/Main.lean) is
-`SmallerNopert.CompleteProof.regularRID_nonRupert`.
+The [underlying theorem](../RIDKernel/Main.lean) is
+`Icosahedral.RID.CompleteProof.regularRID_nonRupert`.
 
 ## Which solid?
 
@@ -15,16 +15,18 @@ Write φ = (1 + √5)/2. Take all cyclic permutations and independent sign choic
 (2 + φ, 0, 1 + φ)
 ```
 
-These are the usual edge-length-two coordinates. [Standard.lean](../SmallerNopert/RID/Standard.lean)
+These are the usual edge-length-two coordinates. [Standard.lean](../RID/Standard.lean)
 defines the finite set directly and proves that it has 60 distinct elements.
-The proof works in a frame adapted to the
-icosahedral symmetries. Lean checks both inclusions between the two vertex
-sets under the rotation (x, y, z) ↦ (y, x, −z), then transports a hypothetical
-passage through that rotation.
+The proof uses a [table of vertices](../RID/VertexData.lean) in a frame
+adapted to the [60 icosahedral rotations](../Icosahedral/Rotations.lean).
+[Geometry.lean](../RID/Geometry.lean) proves that the rotations preserve
+the vertex set. Lean checks both inclusions between the standard and
+tabulated vertex sets under the rotation (x, y, z) ↦ (y, x, −z), then
+transports a hypothetical passage through that rotation.
 
 ## Why the extra charts?
 
-Away from contact, the [global cover](../SmallerNopertKernel/Plan.lean)
+Away from contact, the [global cover](../RIDKernel/Plan.lean)
 uses the two supporting normals and symmetry tests from the 60-vertex orbit
 proof. A separating witness only needs to rule out **strict** containment.
 At a limiting pose a projected vertex can sit exactly on a supporting line.
@@ -33,34 +35,34 @@ small the box gets.
 
 The global trees have 19,804 leaves. Of these, 60 refer to the original
 aligned corner charts and 167 refer to three additional neighborhoods.
-[Bridge.lean](../SmallerNopert/RID/Bridge.lean) proves that the latter
-boxes satisfy the hypotheses of [Regions.lean](../SmallerNopert/RID/Regions.lean).
+[Bridge.lean](../RID/Contact/Bridge.lean) proves that the latter
+boxes satisfy the hypotheses of [Regions.lean](../RID/Contact/Regions.lean).
 
 * The diagonal chart is centered at the identity rotation and an exceptional
   viewing direction on the chamber wall.
 * The lower and upper charts follow contacts near a 36° rotation about a
-  fivefold axis. [Center.lean](../SmallerNopert/RID/Center.lean) handles
+  fivefold axis. [Center.lean](../RID/Contact/Center.lean) handles
   both signs of the rotation. On the upper chart, a half-turn about the view
   and an inner symmetry give a second representation of the same containment.
-  [Switch.lean](../SmallerNopert/RID/Switch.lean) proves that one can use
+  [Switch.lean](../RID/Contact/Switch.lean) proves that one can use
   the representation with the smaller local Cayley norm.
 
-The [normalization](../SmallerNopert/RID/Patches.lean) separates the
+The [normalization](../RID/Contact/Patches.lean) separates the
 overall displacement from displacement transverse to contact. Both scales
 are nonnegative. Keeping their factors explicit in the
-[polynomial bounds](../SmallerNopert/RID/Check.lean) preserves exact
+[polynomial bounds](../RID/Contact/Check.lean) preserves exact
 zeros. The proof includes the zero-scale cases. A contact witness picks an
 inner vertex, an outer vertex and a direction. Four neighboring edges
 certify support at the outer vertex. Lean then proves that the inner vertex
 reaches or crosses the supporting line.
 
-The three [local plans](../SmallerNopert/RID/Plan.lean) contain 66 roots
+The three [local plans](../RID/Contact/Plan.lean) contain 66 roots
 and 7,623 leaves. Together with the 313 original corner leaves these are
 shared between the global boxes that refer to them. The plans are search
 results. Lean's kernel checks their arithmetic, their coverage, and the
 geometric implications. The build uses only the checked-in Lean sources.
 
-The [contact checker](../SmallerNopertKernel/Contacts.lean) splits the
+The [contact checker](../RIDKernel/Contacts.lean) splits the
 66 trees into 888 subtrees of at most 16 leaves each. Sixteen Lake
 workers check these subtrees by reflexivity, using one precomputed
 coefficient table per chart. Lean verifies each table against its

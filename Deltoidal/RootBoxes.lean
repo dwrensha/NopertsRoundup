@@ -1,12 +1,12 @@
 module
 
-public import SmallerNopert.RootBoxes
+public import Icosahedral.RootBoxes
 public import Cayley.Soundness.KBoxes
 public import Deltoidal.Reduction
 
 @[expose] public section
 
-namespace SmallerNopert.DH
+namespace Icosahedral.DH
 open Cayley Cayley.K Cayley.Pack
 open scoped Matrix
 
@@ -32,5 +32,5 @@ theorem not_rupert_of_roots
   rw [h0,h1,he] at hex
   exact hex hu hv hρ hs2 hs3 hch hm hpair
 
-end SmallerNopert.DH
+end Icosahedral.DH
 end

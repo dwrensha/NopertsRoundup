@@ -1,9 +1,9 @@
 module
 public import Deltoidal.Roots
 public meta import Deltoidal.Roots
-public import SmallerNopert.RID.Decode
+public import Icosahedral.Contact.ToExpr
 
-namespace SmallerNopert.DH.Local
+namespace Icosahedral.DH.Local
 public section
 deriving instance Lean.ToExpr for Tree
 
@@ -26,4 +26,4 @@ meta def tree (s : String) : Tree :=
   | some (t,[]) => t
   | _ => .switch
 end
-end SmallerNopert.DH.Local
+end Icosahedral.DH.Local

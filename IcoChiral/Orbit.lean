@@ -5,7 +5,7 @@ public import IcoChiral.Interval
 orbits. A shorter list may be used when some stabilizers are nontrivial. -/
 @[expose] public section
 namespace IcoChiral
-open SmallerNopert Matrix
+open Icosahedral Matrix
 open SnubCube.FD (V V3)
 
 def coord (p : V3) : Fin 3 → ℤ := ![p.1,p.2.1,p.2.2]

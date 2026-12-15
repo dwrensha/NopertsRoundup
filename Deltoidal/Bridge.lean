@@ -1,11 +1,11 @@
 module
 public import Deltoidal.RootBoxes
 public import Deltoidal.Tubes
-public import SmallerNopert.RID.Bridge
+public import Icosahedral.Contact.Ranges
 
 @[expose] public section
-namespace SmallerNopert.DH
-open Cayley Cayley.K Cayley.Pack RID Local
+namespace Icosahedral.DH
+open Cayley Cayley.K Cayley.Pack Icosahedral.Contact Local
 open scoped Matrix
 
 theorem rotation_has {b : KBox} {p : Fin 5 → ℝ} (hp : p ∈ b.pts)
@@ -73,5 +73,5 @@ theorem redirect_sound (done : Checked) {b : KBox} {p : Fin 5 → ℝ} {code : N
   · exact tube done 11 0 (by decide) (by decide) rfl rfl (by decide) hs look look'
       (slope_bound u hd hpos ok.1.1) (by simpa using slope_bound v hd hpos ok.1.2) hn r ok.2
 
-end SmallerNopert.DH
+end Icosahedral.DH
 end

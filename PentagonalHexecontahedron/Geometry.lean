@@ -8,7 +8,7 @@ fivefold axis. Grid.poles lists one representative for each distinct image. -/
 @[expose] public section
 namespace PentagonalHexecontahedron
 open IcoChiral
-open SmallerNopert (phi rot gZ Golden evalM)
+open Icosahedral (phi rot gZ Golden evalM)
 open SnubDodecahedron (xi seed seedI seed_has xi_has xiI)
 open scoped Matrix
 noncomputable section
@@ -26,8 +26,8 @@ def neighbor : ℝ³ :=
 theorem vertex23 : SnubDodecahedron.vertex 23 = neighbor := by
   ext k
   fin_cases k <;>
-    norm_num [SnubDodecahedron.vertex, neighbor, rot, gZ, SmallerNopert.groupData,
-      evalM, SmallerNopert.Golden.valHom, Zsqrtd.toReal_apply, RingHom.mapMatrix_apply,
+    norm_num [SnubDodecahedron.vertex, neighbor, rot, gZ, Icosahedral.groupData,
+      evalM, Icosahedral.Golden.valHom, Zsqrtd.toReal_apply, RingHom.mapMatrix_apply,
       Matrix.toLpLin_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_three, phi] <;> ring
 
 theorem neighbor_has (k : Fin 3) : (rotate 23 seedI k).Has (neighbor k) := by
@@ -97,10 +97,10 @@ def axis (j : Fin 3) : Fin 3 → Golden :=
 def factor (j : Fin 3) := if j = 1 then (1/2:ℝ) else height/2
 
 theorem pole_axis (j : Fin 3) (hj : j ≠ 0) : pole j =
-    WithLp.toLp 2 (factor j • (SmallerNopert.Golden.valHom ∘ axis j)) := by
+    WithLp.toLp 2 (factor j • (Icosahedral.Golden.valHom ∘ axis j)) := by
   ext k
   fin_cases j <;> simp at hj <;> fin_cases k <;>
-    norm_num [pole,axis,factor,SmallerNopert.Golden.valHom,Zsqrtd.toReal_apply,phi] <;> ring
+    norm_num [pole,axis,factor,Icosahedral.Golden.valHom,Zsqrtd.toReal_apply,phi] <;> ring
 
 def Same (j : Fin 3) (i k : Fin 60) : Prop :=
   if j = 0 then i = k else (gZ i *ᵥ axis j) = (gZ k *ᵥ axis j)
@@ -113,12 +113,12 @@ theorem same_pole {j : Fin 3} {i k : Fin 60} (h : Same j i k) :
   split at h
   · rw [h]
   · rename_i hj
-    have e : evalM (gZ i) *ᵥ (SmallerNopert.Golden.valHom ∘ axis j) =
-        evalM (gZ k) *ᵥ (SmallerNopert.Golden.valHom ∘ axis j) := by
-      change (gZ i).map SmallerNopert.Golden.valHom *ᵥ _ =
-        (gZ k).map SmallerNopert.Golden.valHom *ᵥ _
+    have e : evalM (gZ i) *ᵥ (Icosahedral.Golden.valHom ∘ axis j) =
+        evalM (gZ k) *ᵥ (Icosahedral.Golden.valHom ∘ axis j) := by
+      change (gZ i).map Icosahedral.Golden.valHom *ᵥ _ =
+        (gZ k).map Icosahedral.Golden.valHom *ᵥ _
       funext l
-      rw [← SmallerNopert.Golden.valHom.map_mulVec,← SmallerNopert.Golden.valHom.map_mulVec,h]
+      rw [← Icosahedral.Golden.valHom.map_mulVec,← Icosahedral.Golden.valHom.map_mulVec,h]
     rw [pole_axis j hj]
     simp only [rot,Matrix.toLpLin_apply,Matrix.smul_mulVec,
       Matrix.mulVec_smul,e]

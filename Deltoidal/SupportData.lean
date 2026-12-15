@@ -2,7 +2,7 @@ module
 public import Deltoidal.Neighbors
 public import Deltoidal.Geometry
 @[expose] public section
-namespace SmallerNopert.DH.Support
+namespace Icosahedral.DH.Support
 open scoped Matrix
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -214,5 +214,5 @@ theorem coefficient_nonneg : ∀ a j k, Golden.nonneg (coefficient a j k) = true
 theorem frame_base : ∀ j, actionIndex (frame j) (base (orbit j)) = j := by decide +kernel
 theorem frame_neighbor : ∀ j k,
     actionIndex (frame j) (baseNeighbor (orbit j) k) = adjacent j k := by decide +kernel
-end SmallerNopert.DH.Support
+end Icosahedral.DH.Support
 end

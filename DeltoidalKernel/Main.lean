@@ -15,7 +15,7 @@ public import DeltoidalKernel.Chart10
 public import DeltoidalKernel.Chart11
 
 public section
-namespace SmallerNopert.DH
+namespace Icosahedral.DH
 open CompleteProof
 
 /-- The deltoidal hexecontahedron has no Rupert passage. -/
@@ -44,5 +44,5 @@ theorem deltoidalHexecontahedron_not_rupert : ¬ IsRupert deltoidalHexecontahedr
     · exact root_4
     · exact root_5
 
-end SmallerNopert.DH
+end Icosahedral.DH
 end

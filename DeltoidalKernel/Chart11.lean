@@ -1,7 +1,7 @@
 module
 public import DeltoidalKernel.Local
 public meta import DeltoidalKernel.Local
-namespace SmallerNopert.DH.Local
+namespace Icosahedral.DH.Local
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -15,7 +15,7 @@ private def ws : List Contact := [
   ⟨25,34,17,false⟩,
   ⟨16,58,45,false⟩]
 
-private def table : List (RID.Test RID.I) := eval% tests 11 ws
+private def table : List (Icosahedral.Contact.Test Icosahedral.Contact.I) := eval% tests 11 ws
 private theorem table_eq : table = tests 11 ws := by rfl
 
 private theorem piece0 : Certified 11 (root 11 0 0) := by
@@ -58,4 +58,4 @@ public theorem checked11 : Complete 11 := by
   · exact piece4
   · exact piece5
 
-end SmallerNopert.DH.Local
+end Icosahedral.DH.Local

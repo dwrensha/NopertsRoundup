@@ -2,7 +2,7 @@ module
 public import Deltoidal.SupportData
 public import Cayley.Soundness.Reduction
 @[expose] public section
-namespace SmallerNopert.DH.Support
+namespace Icosahedral.DH.Support
 open scoped Matrix
 
 /-- Every difference from the base vertex is a nonnegative combination of
@@ -56,5 +56,5 @@ theorem local_maximum (f : ℝ³ →ₗ[ℝ] ℝ) (s : Fin 62)
       WithLp.toLp_ofLp]
   simpa only [F, LinearMap.comp_apply, he, g, rot_vertex, frame_base] using hh
 
-end SmallerNopert.DH.Support
+end Icosahedral.DH.Support
 end

@@ -1,6 +1,6 @@
 module
-public import SmallerNopert.Roots
-public meta import SmallerNopert.Roots
+public import Icosahedral.Roots
+public meta import Icosahedral.Roots
 public import Deltoidal.Transfer
 public meta import Deltoidal.Transfer
 public meta import DeltoidalKernel.Search
@@ -16,9 +16,9 @@ kernel using reflexivity. The final assembly only imports a proposition about
 each piece. The plan and the reconstruction code are outside the proof.
 -/
 
-namespace SmallerNopert.DH.CompleteProof
+namespace Icosahedral.DH.CompleteProof
 open Lean Elab Cayley.K
-open SmallerNopert.Sep (Normal)
+open Icosahedral.Sep (Normal)
 
 meta section
 
@@ -57,7 +57,7 @@ private def boxE (b : KBox) : Expr :=
     (mkRawNatLit b.K) (listIntE b.c) (listIntE b.h)
 
 private def normalE (a : Normal) : Expr :=
-  mkApp4 (mkConst ``SmallerNopert.Sep.Normal.mk) (mkRawNatLit a.top) (intE a.a) (intE a.b) (intE a.d)
+  mkApp4 (mkConst ``Icosahedral.Sep.Normal.mk) (mkRawNatLit a.top) (intE a.a) (intE a.b) (intE a.d)
 
 private def treeE : ProofTree → Expr
   | .split d l r => mkApp3 (mkConst ``ProofTree.split) (mkRawNatLit d) (treeE l) (treeE r)
@@ -77,7 +77,7 @@ private def declare (name : Name) (b : KBox) (proof : Expr) : CoreM Unit :=
 private def refl := mkApp2 (mkConst ``Eq.refl [Level.one]) (mkConst ``Bool) (mkConst ``Bool.true)
 
 private def combine (b : KBox) (d : Nat) (l r : Expr) : Expr :=
-  mkApp5 (mkConst ``SmallerNopert.DH.join) (boxE b) (mkRawNatLit d) refl l r
+  mkApp5 (mkConst ``Icosahedral.DH.join) (boxE b) (mkRawNatLit d) refl l r
 
 private def proveTree (name : Name) (b : KBox) (t : ProofTree) : CoreM Expr := do
   if let .split d l r := t then
@@ -97,7 +97,7 @@ private def visit (worker : Option Nat) (b : KBox) (t : ProofTree) (i : Nat) :
       let (lhs,j) ← visit worker x l i
       let (rhs,k) ← visit worker y r j
       return (combine b d lhs rhs, k)
-  let name := `SmallerNopert.DH.CompleteProof ++ Name.mkSimple s!"piece_{i}"
+  let name := `Icosahedral.DH.CompleteProof ++ Name.mkSimple s!"piece_{i}"
   if worker == some (i % 16) then
     let proof ← proveTree (mkPrivateName (← getEnv) (name.str "chunk")) b (← fill b t)
     withExporting <| declare name b proof
@@ -111,11 +111,11 @@ private def run (worker : Option Nat) : CoreM Unit := do
     let (proof, next) ← visit worker b t i
     i := next
     if worker.isNone then
-      let name := `SmallerNopert.DH.CompleteProof ++ Name.mkSimple s!"root_{r}"
+      let name := `Icosahedral.DH.CompleteProof ++ Name.mkSimple s!"root_{r}"
       withExporting <| declare name b proof
 
 elab "deltoidal_batch " w:num : command => Command.liftCoreM (run (some w.getNat))
 elab "deltoidal_roots" : command => Command.liftCoreM (run none)
 
 end
-end SmallerNopert.DH.CompleteProof
+end Icosahedral.DH.CompleteProof

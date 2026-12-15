@@ -3,10 +3,10 @@ public import Deltoidal.Support
 public import Deltoidal.Endpoint
 public import Deltoidal.Check
 public import Deltoidal.Moves
-public import SmallerNopert.Separation.Gap
+public import Icosahedral.Separation.Gap
 @[expose] public section
-namespace SmallerNopert.DH
-open Cayley Matrix Noperthedron SmallerNopert.Sep
+namespace Icosahedral.DH
+open Cayley Matrix Noperthedron Icosahedral.Sep
 open scoped Matrix
 noncomputable section
 variable {c : Cell} {u v x y z r h : ℝ}
@@ -156,5 +156,5 @@ theorem gap_sound {b : K.KBox} {small : Bool} (he : c = cell b small) (hU : 0 < 
       (mul_le_mul_of_nonneg_left (gd j) pa.le)
 
 end
-end SmallerNopert.DH
+end Icosahedral.DH
 end

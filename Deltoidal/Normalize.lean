@@ -1,12 +1,11 @@
 module
 public import Deltoidal.Roots
 public import Deltoidal.LocalSound
-public import SmallerNopert.RID.Switch
 public import Cayley.Soundness.KBoxes
 
 @[expose] public section
-namespace SmallerNopert.DH.Local
-open RID Matrix Cayley Cayley.Pack Noperthedron
+namespace Icosahedral.DH.Local
+open Icosahedral.Contact Matrix Cayley Cayley.Pack Noperthedron
 open scoped Matrix
 noncomputable section
 
@@ -136,5 +135,5 @@ theorem cap_sound {m : Nat} (hm : m < 8) (ok : Complete m) {R : Sep.Mat} (hr : R
     linarith only [win]
 
 end
-end SmallerNopert.DH.Local
+end Icosahedral.DH.Local
 end
