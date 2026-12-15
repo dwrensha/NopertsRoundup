@@ -13,6 +13,17 @@ strictly inside the other.
 | Snub dodecahedron | [`SnubDodecahedron`](SnubDodecahedron.lean) | [60](SnubDodecahedron/Geometry.lean) | [Proof notes](docs/chiral-icosahedral.md#snub-dodecahedron) |
 | Pentagonal hexecontahedron | [`PentagonalHexecontahedron`](PentagonalHexecontahedron.lean) | [92](PentagonalHexecontahedron/Geometry.lean) | [Proof notes](docs/chiral-icosahedral.md#pentagonal-hexecontahedron) |
 
+## Related work
+
+[Tom 7’s Noperts](https://github.com/tom7/noperts) includes Lean
+verifications for the snub dodecahedron and the deltoidal and pentagonal
+hexecontahedra. Tom Murphy’s notes also helped us identify the continuous
+family of contacts in our [snub cube proof](docs/snub-cube.md#checking-and-provenance).
+
+Noperts Roundup focuses on kernel-only proofs. All five solids have
+self-contained certificates in the Lean sources, so Lean’s kernel can
+check each proof without external data files.
+
 ## Build
 
 With [elan](https://lean-lang.org/install/) installed, run
@@ -23,10 +34,9 @@ lake build
 ```
 
 To check a single solid, run `lake build` with its target name, for example
-`lake build SnubCube`. All five targets include their certificate plans in
-the Lean sources. The kernel checks the reconstructed proofs. Each build
-prints the theorem's axioms and fails if the public `not_rupert` theorem
-depends on any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
+`lake build SnubCube`. Each build prints the axioms of the public
+`not_rupert` theorem and fails if it depends on any axiom outside
+`propext`, `Classical.choice` and `Quot.sound`.
 
 ## Compile times and tree sizes
 
