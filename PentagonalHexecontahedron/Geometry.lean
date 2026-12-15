@@ -15,10 +15,29 @@ noncomputable section
 set_option maxHeartbeats 0
 set_option maxRecDepth 10000
 
-/-- The plane through vertices 0, 23 and 54 contains both (x,y,z)
-and (-x,-y,z), so the last coordinate of its pole is 1/ξ. -/
+/-- The third point of the triangular face through (x,y,z) and (-x,-y,z).
+These explicit coordinates make the pole independent of the rotation numbering. -/
+def neighbor : ℝ³ :=
+  let x := seed 0
+  let y := seed 1
+  let z := seed 2
+  !₂[((1-phi)*x-phi*y+z)/2, (phi*x-y+(1-phi)*z)/2, (x+(phi-1)*y+phi*z)/2]
+
+theorem vertex23 : SnubDodecahedron.vertex 23 = neighbor := by
+  ext k
+  fin_cases k <;>
+    norm_num [SnubDodecahedron.vertex, neighbor, rot, gZ, SmallerNopert.groupData,
+      evalM, SmallerNopert.Golden.valHom, Zsqrtd.toReal_apply, RingHom.mapMatrix_apply,
+      Matrix.toLpLin_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_three, phi] <;> ring
+
+theorem neighbor_has (k : Fin 3) : (rotate 23 seedI k).Has (neighbor k) := by
+  rw [← vertex23]
+  exact rotate_has seed_has 23 k
+
+/-- The first two points force the pole to have the form (yd,-xd,1/z).
+Taking the dot product with the third point determines d. -/
 def slope : ℝ :=
-  let q := SnubDodecahedron.vertex 23
+  let q := neighbor
   (1-q 2*xi⁻¹)*(q 0*seed 1-q 1*seed 0)⁻¹
 
 def height : ℝ := (seed 1+phi*seed 2)⁻¹
@@ -41,7 +60,7 @@ def poleI : Fin 3 → Triple :=
     ![pt 2-phiI,pt 0,pt 1],![pt 0,heightI,heightI*phiI]]
 
 theorem pole_has (i k : Fin 3) : (poleI i k).Has (pole i k) := by
-  have h := rotate_has seed_has 23
+  have h := neighbor_has
   have hi := xi_has.inv (by decide)
   have hd : slopeI.Has slope :=
     (one_has.sub ((h 2).mul hi)).mul

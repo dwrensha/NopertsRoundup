@@ -43,12 +43,31 @@ theorem exists_xi : ∃ x, xiI.Has x ∧ cubic x = 0 := by
   norm_num [I.Has,xiI,unit,l,u] at a b ⊢
   constructor <;> linarith
 
-def xi := Classical.choose exists_xi
+/-- The isolated root is the only real root. Dividing out its linear
+factor leaves a quadratic with strictly positive minimum. -/
+theorem exists_unique_xi : ∃! x : ℝ, cubic x = 0 := by
+  obtain ⟨x, hx, h⟩ := exists_xi
+  refine ⟨x, h, fun y hy => ?_⟩
+  have hx' : 2/3 < x := by
+    have hl := hx.1
+    norm_num [xiI, unit] at hl
+    linarith
+  have hq : 0 < (2*y+x+2)^2 + (x+2)*(3*x-2) :=
+    add_pos_of_nonneg_of_pos (sq_nonneg _) (mul_pos (by linarith) (by linarith))
+  have he : (y-x)*((2*y+x+2)^2 + (x+2)*(3*x-2)) = 0 := by
+    unfold cubic at h hy
+    linear_combination 4*hy - 4*h
+  exact sub_eq_zero.mp ((mul_eq_zero.mp he).resolve_right hq.ne')
 
-theorem xi_has : xiI.Has xi := (Classical.choose_spec exists_xi).1
+/-- The unique real solution of x³ + 2x² = φ². -/
+def xi := Classical.choose exists_unique_xi
+
+theorem xi_has : xiI.Has xi := by
+  obtain ⟨x, hx, h⟩ := exists_xi
+  rwa [xi, ← (Classical.choose_spec exists_unique_xi).2 x h]
 
 theorem xi_cubic : xi^3 + 2*xi^2 = phi^2 :=
-  sub_eq_zero.mp (Classical.choose_spec exists_xi).2
+  sub_eq_zero.mp (Classical.choose_spec exists_unique_xi).1
 
 theorem xi_pos : 0 < xi := xi_has.pos (by decide)
 

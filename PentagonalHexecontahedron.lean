@@ -1,7 +1,7 @@
 module
 
 public import Nopert
-public import PentagonalHexecontahedron.Geometry
+public import PentagonalHexecontahedron.Faces
 public import PentagonalHexecontahedron.All
 
 namespace PentagonalHexecontahedron

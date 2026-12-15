@@ -14,6 +14,7 @@ public theorem card_vertices : vertices.card = 60 :=
 public theorem not_rupert : ¬ IsRupert vertices :=
   SmallerNopert.CompleteProof.regularRID_nonRupert
 
+#print axioms not_rupert
 run_cmd Nopert.checkAxioms ``not_rupert
 
 end Rhombicosidodecahedron

@@ -14,6 +14,7 @@ public theorem card_vertices : vertices.card = 62 :=
 public theorem not_rupert : ¬ IsRupert vertices :=
   SmallerNopert.DH.deltoidalHexecontahedron_not_rupert
 
+#print axioms not_rupert
 run_cmd Nopert.checkAxioms ``not_rupert
 
 end DeltoidalHexecontahedron
