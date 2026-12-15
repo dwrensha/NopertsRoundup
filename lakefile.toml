@@ -32,3 +32,13 @@ name = "SnubCube"
 
 [[lean_lib]]
 name = "NopertsRoundup"
+
+[[lean_lib]]
+name = "IcoChiral"
+globs = ["IcoChiral.+"]
+
+[[lean_lib]]
+name = "SnubDodecahedron"
+
+[[lean_lib]]
+name = "PentagonalHexecontahedron"

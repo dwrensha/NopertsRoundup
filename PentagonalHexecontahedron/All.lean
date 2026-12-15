@@ -1,0 +1,22 @@
+module
+public import PentagonalHexecontahedron.Plan
+public meta import PentagonalHexecontahedron.Plan
+public import PentagonalHexecontahedron.Batch0
+public import PentagonalHexecontahedron.Batch1
+public import PentagonalHexecontahedron.Batch2
+public import PentagonalHexecontahedron.Batch3
+public import PentagonalHexecontahedron.Batch4
+public import PentagonalHexecontahedron.Batch5
+public import PentagonalHexecontahedron.Batch6
+public import PentagonalHexecontahedron.Batch7
+public import PentagonalHexecontahedron.Batch8
+public import PentagonalHexecontahedron.Batch9
+public import PentagonalHexecontahedron.Batch10
+public import PentagonalHexecontahedron.Batch11
+public import PentagonalHexecontahedron.Batch12
+public import PentagonalHexecontahedron.Batch13
+public import PentagonalHexecontahedron.Batch14
+public import PentagonalHexecontahedron.Batch15
+
+set_option maxHeartbeats 0 in
+run_cmd IcoChiral.finish PentagonalHexecontahedron.job

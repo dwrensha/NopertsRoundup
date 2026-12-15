@@ -3,3 +3,5 @@ module
 public import DeltoidalHexecontahedron
 public import Rhombicosidodecahedron
 public import SnubCube
+public import SnubDodecahedron
+public import PentagonalHexecontahedron

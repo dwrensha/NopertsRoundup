@@ -10,8 +10,8 @@ strictly inside the other.
 | Rhombicosidodecahedron (RID) | [`Rhombicosidodecahedron`](Rhombicosidodecahedron.lean) | [60](SmallerNopert/RID/Standard.lean) | [Proof notes](docs/rhombicosidodecahedron.md) |
 | Deltoidal hexecontahedron | [`DeltoidalHexecontahedron`](DeltoidalHexecontahedron.lean) | [62](Deltoidal/Standard.lean) | [Proof notes](docs/deltoidal-hexecontahedron.md) |
 | Snub cube | [`SnubCube`](SnubCube.lean) | [24](SnubCube/Geometry.lean) | [Proof notes](docs/snub-cube.md) |
-
-The snub dodecahedron and pentagonal hexecontahedron are planned additions.
+| Snub dodecahedron | [`SnubDodecahedron`](SnubDodecahedron.lean) | [60](SnubDodecahedron/Geometry.lean) | [Proof notes](docs/chiral-icosahedral.md#snub-dodecahedron) |
+| Pentagonal hexecontahedron | [`PentagonalHexecontahedron`](PentagonalHexecontahedron.lean) | [92](PentagonalHexecontahedron/Geometry.lean) | [Proof notes](docs/chiral-icosahedral.md#pentagonal-hexecontahedron) |
 
 ## Build
 
@@ -23,7 +23,7 @@ lake build
 ```
 
 To check a single solid, run `lake build` with its target name, for example
-`lake build SnubCube`. All three targets include their certificate plans in
+`lake build SnubCube`. All five targets include their certificate plans in
 the Lean sources. The kernel checks the reconstructed proofs. Each build
 prints the theorem's axioms and fails if the public `not_rupert` theorem
 depends on any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
@@ -35,24 +35,42 @@ depends on any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
 | Rhombicosidodecahedron | 7 min 26 s | 39,602 | 19,804 | 46 | 7,936 leaves |
 | Deltoidal hexecontahedron | 3 min 12 s | 48,384 | 24,195 | 50 | 6,825 leaves |
 | Snub cube | 15 min 30 s | 74,272 | 37,139 | 48 | 39 blocks |
+| Snub dodecahedron | 2 min 0 s | 41,564 | 20,785 | 37 | None |
+| Pentagonal hexecontahedron | 2 min 27 s | 62,496 | 31,251 | 28 | None |
 
 Each solid has six global binary trees. Nodes include splits and leaves.
 Depth counts splits from a root. Local checks are counted once even when
 several global leaves invoke them. The RID count includes 313 corner leaves
 and 7,623 other local leaves. The snub cube uses a separate cover of 39
-blocks for the exact contacts.
+blocks for the exact contacts. The two remaining proofs cover all cases
+in their global trees. Run [`python3 scripts/tree_stats.py`](scripts/tree_stats.py)
+to reproduce the counts from the Lean sources.
 
 Times are wall-clock measurements on a Ryzen 9 5950X with 16 logical CPUs
-available, using Lean 4.36.0 and cached Mathlib. Each target was built once
-in sequence with no prior build of that solid. The shared `lake build Nopert`
-took 1 min 1 s and is excluded from the rows. To repeat the measurements
-in a fresh checkout after `lake exe cache get`, run
+available, using Lean 4.36.0 and cached Mathlib. We measured two sequences
+in separate fresh build directories after `lake exe cache get`. The
+initial `lake build Nopert` took 1 min 1 s and 57 s respectively and is
+excluded from the table. The snub dodecahedron time includes building the
+shared checker. The pentagonal hexecontahedron reuses that checker and
+the snub dodecahedron geometry.
+
+To reproduce the first three rows, run
 
 ```sh
+lake exe cache get
 lake build Nopert
 time lake build DeltoidalHexecontahedron
 time lake build Rhombicosidodecahedron
 time lake build SnubCube
+```
+
+For the last two rows, start in a fresh checkout and run
+
+```sh
+lake exe cache get
+lake build Nopert
+time lake build SnubDodecahedron
+time lake build PentagonalHexecontahedron
 ```
 
 ## Use the results
@@ -63,6 +81,8 @@ import NopertsRoundup
 #check (Rhombicosidodecahedron.not_rupert : ¬ IsRupert Rhombicosidodecahedron.vertices)
 #check (DeltoidalHexecontahedron.not_rupert : ¬ IsRupert DeltoidalHexecontahedron.vertices)
 #check (SnubCube.not_rupert : ¬ IsRupert SnubCube.vertices)
+#check (SnubDodecahedron.not_rupert : ¬ IsRupert SnubDodecahedron.vertices)
+#check (PentagonalHexecontahedron.not_rupert : ¬ IsRupert PentagonalHexecontahedron.vertices)
 ```
 
 Each solid also exports `card_vertices`. Import the individual module to use
@@ -80,6 +100,10 @@ certificate checks. The original module names are preserved.
   separation tests and RID geometry. The deltoidal proof reuses several
   RID lemmas and its chart decoder.
 
+The [snub cube](SnubCube) and [IcoChiral](IcoChiral) modules share box
+splitting and polynomial bounds. IcoChiral supplies the reduction and
+certificate checker for the [snub dodecahedron and its dual](docs/chiral-icosahedral.md).
+
 ## License and provenance
 
 Licensed under the [Apache License, Version 2.0](LICENSE).
@@ -91,7 +115,9 @@ The RID and deltoidal proof sources and accompanying notes come from
 unchanged. The notes have been adapted to this project's layout.
 
 The [snub cube notes](docs/snub-cube.md#checking-and-provenance) describe
-the new proof and its use of code from NopertTriakisTetrahedron and Noperthedron.
+the proof and its use of code from NopertTriakisTetrahedron and Noperthedron.
+The [icosahedral proof notes](docs/chiral-icosahedral.md#sources) link the
+sources for the snub dodecahedron and pentagonal hexecontahedron coordinates.
 
 Upstream credits include [NopertTriakisTetrahedron](https://github.com/dwrensha/NopertTriakisTetrahedron)
 for the Cayley matrix code and
