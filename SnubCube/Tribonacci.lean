@@ -72,27 +72,34 @@ theorem tribonacci_root : tribonacciPolynomial tribonacci = 0 :=
 theorem tribonacci_pos : 0 < tribonacci := lt_of_lt_of_le zero_lt_one tribonacci_mem_Icc.1
 
 /-- A decimal-scale enclosure used to connect exact and rational vertex data. -/
+theorem tribonacci_fine_enclosure :
+    tribonacci ∈ Set.Icc
+      (1839286755214161132 / 10 ^ 18 : ℝ)
+      (1839286755214161133 / 10 ^ 18 : ℝ) := by
+  constructor
+  · by_contra h
+    have ht : tribonacci < (1839286755214161132 / 10 ^ 18 : ℝ) := lt_of_not_ge h
+    have hlo_mem : (1839286755214161132 / 10 ^ 18 : ℝ) ∈ Set.Ici 1 := by norm_num
+    have hmono := tribonacciPolynomial_strictMonoOn tribonacci_mem_Icc.1 hlo_mem ht
+    rw [tribonacci_root] at hmono
+    have hlo : tribonacciPolynomial (1839286755214161132 / 10 ^ 18 : ℝ) < 0 := by
+      norm_num [tribonacciPolynomial]
+    linarith
+  · by_contra h
+    have ht : (1839286755214161133 / 10 ^ 18 : ℝ) < tribonacci := lt_of_not_ge h
+    have hhi_mem : (1839286755214161133 / 10 ^ 18 : ℝ) ∈ Set.Ici 1 := by norm_num
+    have hmono := tribonacciPolynomial_strictMonoOn hhi_mem tribonacci_mem_Icc.1 ht
+    rw [tribonacci_root] at hmono
+    have hhi : 0 < tribonacciPolynomial (1839286755214161133 / 10 ^ 18 : ℝ) := by
+      norm_num [tribonacciPolynomial]
+    linarith
+
 theorem tribonacci_enclosure :
     tribonacci ∈ Set.Icc
       (1839286755214161 / 10 ^ 15 : ℝ)
       (1839286755214162 / 10 ^ 15 : ℝ) := by
-  constructor
-  · by_contra h
-    have ht : tribonacci < (1839286755214161 / 10 ^ 15 : ℝ) := lt_of_not_ge h
-    have hlo_mem : (1839286755214161 / 10 ^ 15 : ℝ) ∈ Set.Ici 1 := by norm_num
-    have hmono := tribonacciPolynomial_strictMonoOn tribonacci_mem_Icc.1 hlo_mem ht
-    rw [tribonacci_root] at hmono
-    have hlo : tribonacciPolynomial (1839286755214161 / 10 ^ 15 : ℝ) < 0 := by
-      norm_num [tribonacciPolynomial]
-    linarith
-  · by_contra h
-    have ht : (1839286755214162 / 10 ^ 15 : ℝ) < tribonacci := lt_of_not_ge h
-    have hhi_mem : (1839286755214162 / 10 ^ 15 : ℝ) ∈ Set.Ici 1 := by norm_num
-    have hmono := tribonacciPolynomial_strictMonoOn hhi_mem tribonacci_mem_Icc.1 ht
-    rw [tribonacci_root] at hmono
-    have hhi : 0 < tribonacciPolynomial (1839286755214162 / 10 ^ 15 : ℝ) := by
-      norm_num [tribonacciPolynomial]
-    linarith
+  obtain ⟨hl, hu⟩ := tribonacci_fine_enclosure
+  constructor <;> linarith
 
 end SnubCube
 

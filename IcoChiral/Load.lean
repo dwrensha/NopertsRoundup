@@ -25,23 +25,23 @@ private def intE : Int → Expr
   | .ofNat n => mkApp (mkConst ``Int.ofNat) (mkRawNatLit n)
   | .negSucc n => mkApp (mkConst ``Int.negSucc) (mkRawNatLit n)
 
-private def listE (ty : Name) (xs : List Expr) : Expr :=
+def listE (ty : Name) (xs : List Expr) : Expr :=
   xs.foldr (fun x t => mkApp3 (mkConst ``List.cons [.zero]) (mkConst ty) x t)
     (mkApp (mkConst ``List.nil [.zero]) (mkConst ty))
 
 private def ratE (x : Rat) : Expr :=
   mkApp2 (mkConst ``mkRat) (intE x.num) (mkRawNatLit x.den)
 
-private def boxE (b : Box) : Expr :=
+def boxE (b : Box) : Expr :=
   mkApp3 (mkConst ``Box.mk) (mkRawNatLit b.face)
     (listE ``Rat (b.lo.map ratE)) (listE ``Rat (b.hi.map ratE))
 
-private def termE (t : SnubCube.FD.Term) : Expr :=
+def termE (t : SnubCube.FD.Term) : Expr :=
   let w := mkApp4 (mkConst ``Prod.mk [.zero,.zero]) (mkConst ``Int) (mkConst ``Int)
     (intE t.w.1) (intE t.w.2)
   mkApp2 (mkConst ``SnubCube.FD.Term.mk) w (mkRawNatLit t.s)
 
-private def rowE (r : Row) : Expr :=
+def rowE (r : Row) : Expr :=
   mkApp5 (mkConst ``Row.mk) (termE r.term) (intE r.h00) (intE r.h10) (intE r.h01) (intE r.h11)
 
 private def treeE : Tree → Expr
@@ -58,7 +58,7 @@ private def declare (g : Expr) (name : Name) (box proof : Expr) : CoreM Unit :=
   addDecl <| .thmDecl {
     name, levelParams := [], type := mkApp2 (mkConst ``Checked) g box, value := proof }
 
-private def reflTrue := mkApp2 (mkConst ``Eq.refl [.one]) (mkConst ``Bool) (mkConst ``Bool.true)
+def reflTrue := mkApp2 (mkConst ``Eq.refl [.one]) (mkConst ``Bool) (mkConst ``Bool.true)
 
 private def combine (g : Expr) (b : Box) (i : Nat) (l r : Expr) : Expr :=
   mkApp5 (mkConst ``IcoChiral.join) g (boxE b) (mkRawNatLit i) l r
@@ -74,13 +74,13 @@ private def proveTree (g : Expr) (name : Name) (b : Box) (t : Tree) : CoreM Expr
   declare g name box (mkApp4 (mkConst ``chunk) g box (treeE t) reflTrue)
   return mkConst name
 
-private def term? (s : String) : Option SnubCube.FD.Term := do
+def term? (s : String) : Option SnubCube.FD.Term := do
   let [i,x,y] := s.splitOn ":" | none
   return ⟨(← x.toInt?, ← y.toInt?), ← i.toNat?⟩
 
 /-- Guess the tight support bounds by enumeration. Only the conclusions
 of the packed inequalities are used by the proof. -/
-private def makeRow (g : Grid) (b : Box) (t : SnubCube.FD.Term) : Row :=
+def makeRow (g : Grid) (b : Box) (t : SnubCube.FD.Term) : Row :=
   let p := b.A 0
   let q := b.A 1
   let d := (b.den : Int)

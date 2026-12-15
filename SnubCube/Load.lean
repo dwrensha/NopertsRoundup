@@ -1,6 +1,7 @@
 module
-public import SnubCube.Check
-public meta import SnubCube.Check
+public import SnubCube.Global
+public meta import SnubCube.Global
+public meta import IcoChiral.Load
 public meta import SnubCube.Plan
 public meta import Lean.Elab.Command
 public meta import Lean.AddDecl
@@ -13,30 +14,13 @@ open Lean Elab
 
 meta section
 
-private def intE : Int → Expr
-  | .ofNat n => mkApp (mkConst ``Int.ofNat) (mkRawNatLit n)
-  | .negSucc n => mkApp (mkConst ``Int.negSucc) (mkRawNatLit n)
-
-private def listE (ty : Name) (xs : List Expr) : Expr :=
-  xs.foldr (fun x t => mkApp3 (mkConst ``List.cons [.zero]) (mkConst ty) x t)
-    (mkApp (mkConst ``List.nil [.zero]) (mkConst ty))
-
-private def ratE (x : Rat) : Expr :=
-  mkApp2 (mkConst ``mkRat) (intE x.num) (mkRawNatLit x.den)
-
-private def boxE (b : Box) : Expr :=
-  mkApp3 (mkConst ``Box.mk) (mkRawNatLit b.face)
-    (listE ``Rat (b.lo.map ratE)) (listE ``Rat (b.hi.map ratE))
-
-private def termE (t : FD.Term) : Expr :=
-  let w := mkApp4 (mkConst ``Prod.mk [.zero,.zero]) (mkConst ``Int) (mkConst ``Int)
-    (intE t.w.1) (intE t.w.2)
-  mkApp2 (mkConst ``FD.Term.mk) w (mkRawNatLit t.s)
+open IcoChiral (listE boxE termE rowE term? makeRow reflTrue)
 
 private def treeE : Tree → Expr
   | .split i l r => mkApp3 (mkConst ``Tree.split) (mkRawNatLit i) (treeE l) (treeE r)
   | .hole => mkConst ``Tree.hole
   | .dom => mkConst ``Tree.dom
+  | .packed rs => mkApp (mkConst ``Tree.packed) (listE ``IcoChiral.Row (rs.map rowE))
   | .cert ts => mkApp (mkConst ``Tree.cert) (listE ``FD.Term (ts.map termE))
 
 private def leaves : Tree → Nat
@@ -46,8 +30,6 @@ private def leaves : Tree → Nat
 private def declare (name : Name) (box proof : Expr) : CoreM Unit :=
   addDecl <| .thmDecl {
     name, levelParams := [], type := mkApp (mkConst ``Certified) box, value := proof }
-
-private def reflTrue := mkApp2 (mkConst ``Eq.refl [.one]) (mkConst ``Bool) (mkConst ``Bool.true)
 
 private def join (b : Box) (i : Nat) (l r : Expr) : Expr :=
   mkApp5 (mkConst ``certified_split) (boxE b) (mkRawNatLit i) reflTrue l r
@@ -63,22 +45,21 @@ private def proveTree (name : Name) (b : Box) (t : Tree) : CoreM Expr := do
   declare name box (mkApp3 (mkConst ``certified_chunk) box (treeE t) reflTrue)
   return mkConst name
 
-private def term? (s : String) : Option FD.Term := do
-  let [i,x,y] := s.splitOn ":" | none
-  return ⟨(← x.toInt?, ← y.toInt?), ← i.toNat?⟩
-
-private def readTree : Nat → List String → Option (Tree × List String)
-  | 0, _ | _, [] => none
-  | n+1, s::ss => do
+private def readTree : Nat → Box → List String → Option (Tree × List String)
+  | 0, _, _ | _, _, [] => none
+  | n+1, b, s::ss => do
     if s == "H" then return (.hole, ss)
     if s == "D" then return (.dom, ss)
     let rest := (s.drop 1).toString
-    if s.startsWith "C" then
+    -- C uses one rounded grid. T needs all three models to preserve exact ties.
+    if s.startsWith "C" || s.startsWith "T" then
       let terms ← ((rest.splitOn ",").filter (· != "")).mapM term?
-      return (.cert terms, ss)
-    let (l,ss) ← readTree n ss
-    let (r,ss) ← readTree n ss
-    return (.split (← rest.toNat?) l r, ss)
+      if s.startsWith "T" then return (.cert terms, ss)
+      return (.packed (terms.map (makeRow grid b)), ss)
+    let i ← rest.toNat?
+    let (l,ss) ← readTree n (b.split i).1 ss
+    let (r,ss) ← readTree n (b.split i).2 ss
+    return (.split i l r, ss)
 
 private def walk (worker : Option Nat) (f : Nat) :
     Nat → Box → List String → List String → CoreM (Expr × List String × List String)
@@ -92,7 +73,7 @@ private def walk (worker : Option Nat) (f : Nat) :
       return (join b i l r,ss,data)
     let name := `SnubCube.FD ++ Name.mkSimple s!"piece_{f}_{ss.length}"
     if worker == some i then
-      let some (t,data) := readTree 80 data | throwError "invalid subtree"
+      let some (t,data) := readTree 80 b data | throwError "invalid subtree"
       let proof ← proveTree (mkPrivateName (← getEnv) (name.str "chunk")) b t
       withExporting <| declare name (boxE b) proof
       return (mkConst name,ss,data)

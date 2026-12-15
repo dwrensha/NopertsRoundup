@@ -44,7 +44,7 @@ To check a single solid, run `lake build` with its target name, for example
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Rhombicosidodecahedron | 7 min 26 s | 39,602 | 19,804 | 46 | 7,936 leaves |
 | Deltoidal hexecontahedron | 3 min 12 s | 48,384 | 24,195 | 50 | 6,825 leaves |
-| Snub cube | 15 min 30 s | 74,272 | 37,139 | 48 | 39 blocks |
+| Snub cube | 1 min 18 s | 25,388 | 12,697 | 36 | 39 blocks |
 | Snub dodecahedron | 2 min 0 s | 41,564 | 20,785 | 37 | None |
 | Pentagonal hexecontahedron | 2 min 27 s | 62,496 | 31,251 | 28 | None |
 
@@ -57,24 +57,31 @@ in their global trees. Run [`python3 scripts/tree_stats.py`](scripts/tree_stats.
 to reproduce the counts from the Lean sources.
 
 Times are wall-clock measurements on a Ryzen 9 5950X with 16 logical CPUs
-available, using Lean 4.36.0 and cached Mathlib. We measured two sequences
-in separate fresh build directories after `lake exe cache get`. The
-initial `lake build Nopert` took 1 min 1 s and 57 s respectively and is
-excluded from the table. The snub dodecahedron time includes building the
-shared checker. The pentagonal hexecontahedron reuses that checker and
-the snub dodecahedron geometry.
+available, using Lean 4.36.0 and cached Mathlib. The initial
+`lake build Nopert` took about a minute and is excluded from each run.
+The snub cube and snub dodecahedron each include the cost of building
+the shared packed checker. The pentagonal hexecontahedron reuses that
+checker and the snub dodecahedron geometry.
 
-To reproduce the first three rows, run
+We timed three sequences in separate fresh build directories.
+For the deltoidal hexecontahedron and RID, run
 
 ```sh
 lake exe cache get
 lake build Nopert
 time lake build DeltoidalHexecontahedron
 time lake build Rhombicosidodecahedron
+```
+
+For the snub cube, run
+
+```sh
+lake exe cache get
+lake build Nopert
 time lake build SnubCube
 ```
 
-For the last two rows, start in a fresh checkout and run
+For the snub dodecahedron and its dual, run
 
 ```sh
 lake exe cache get
@@ -111,8 +118,8 @@ certificate checks. The original module names are preserved.
   RID lemmas and its chart decoder.
 
 The [snub cube](SnubCube) and [IcoChiral](IcoChiral) modules share box
-splitting and polynomial bounds. IcoChiral supplies the reduction and
-certificate checker for the [snub dodecahedron and its dual](docs/chiral-icosahedral.md).
+splitting, polynomial bounds and packed support checks. IcoChiral also
+supplies the symmetry reduction for the [snub dodecahedron and its dual](docs/chiral-icosahedral.md).
 
 ## License and provenance
 

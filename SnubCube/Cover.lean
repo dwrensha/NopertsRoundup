@@ -1,5 +1,8 @@
 module
-public import SnubCube.Blocks
+public import SnubCube.BlockChecks0
+public import SnubCube.BlockChecks1
+public import SnubCube.BlockChecks2
+public import SnubCube.BlockChecks3
 public import SnubCube.ContactSound
 
 /-! Cover of the exact-contact region by the 39 checked blocks.

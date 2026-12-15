@@ -37,28 +37,36 @@ such inequalities with $\sum u=\sum v=0$. Adding them cancels both
 translation coordinates. It suffices to prove that the sum of the inner
 scores reaches or exceeds the sum of the outer maxima.
 
-The six [global trees](../SnubCube/Plan.lean) have 37,139 leaves.
+The six [global trees](../SnubCube/Plan.lean) have 12,697 leaves.
 
 | Leaves | Check |
 | ---: | --- |
-| 1,363 | The view violates $q \le p$. |
-| 34,937 | Balanced integer directions rule out strict containment. |
-| 839 | The box lies in the shared exact-contact region. |
+| 928 | The view violates $q \le p$. |
+| 11,409 | Balanced directions separate the shadows using one rounded model. |
+| 126 | Three models preserve ties between distinct vertices. |
+| 234 | The box lies in the shared exact-contact region. |
 
 At fixed directions the outer support is a maximum of affine functions
 of the view. Interpolation of the four corner maxima therefore gives an
-upper bound on the box, even when the maximizing vertex changes. The
-[checker](../SnubCube/Check.lean) clears the positive Cayley denominator
-and checks the resulting polynomial by an integer
-[coefficient test](../SnubCube/Kron.lean). The
-[arithmetic proof](../SnubCube/Arithmetic.lean) extends that bound to
-the closed box.
+upper bound on the box, even when the maximizing vertex changes. Both
+support checks clear the positive Cayley denominator and use the same
+[integer coefficient test](../SnubCube/Kron.lean) on the closed box.
 
-To handle the irrational seed, the checker uses three integer models
-whose triangle contains $10^{12}(1,t,t^2)$. For any fixed choice of outer
-vertices the score differences are linear in the seed. The same directions
-work at all three corners, so [interpolation](../SnubCube/Leaf.lean)
-gives the bound for the exact snub cube.
+Most leaves use the [packed checker](../IcoChiral/Check.lean) shared
+with the snub dodecahedron and its dual. Lean [bounds the error](../SnubCube/Packed.lean)
+in each coordinate by one unit after scaling by $10^{16}$. The loader
+proposes four support bounds per direction. At each corner, a single
+[bit mask](../IcoChiral/Packed.lean) checks the bound against all 24 vertices.
+The rounding errors cancel when comparing a vertex with itself, and the
+[rotation error](../IcoChiral/Error.lean) vanishes at radius zero.
+
+At some view corners two distinct vertices tie for the maximum at
+radius zero. The allowance for their rounding errors would lose this
+equality. These leaves use the [three-model check](../SnubCube/Check.lean).
+The triangle of integer seeds contains $10^{12}(1,t,t^2)$. For any fixed
+choice of outer vertices the score differences are linear in the seed.
+The same directions work at all three corners, so
+[interpolation](../SnubCube/Leaf.lean) gives the exact bound.
 
 ## Exact contacts
 
@@ -83,10 +91,20 @@ only a nonnegative total gap, so it includes poses right on the family.
 
 ## Checking and provenance
 
-The 16 `Batch` modules store the global search results. The
-[loader](../SnubCube/Load.lean) reconstructs subtrees and submits proofs
-by reflexivity to Lean's kernel. The build needs no external solver or
-floating-point computation to certify the result.
+The original trees had 37,139 leaves. To shorten them, the search first
+tried directions from descendant leaves on the whole parent box. If those
+failed, it kept the inner vertices and adjusted the directions. For three
+directions, balance determines the third from the first two. Fixing one
+component to set the scale leaves three variables. The search used an
+ellipsoid method to adjust these variables and also tried alternative
+split coordinates for small subtrees.
+
+The 12 `Batch` modules store the resulting subtrees. A `C` leaf uses
+the packed test and a `T` leaf uses the three-model test. Four
+`BlockChecks` modules check the 39 local blocks in parallel with the
+global trees. The [loader](../SnubCube/Load.lean) reconstructs subtrees
+and submits proofs by reflexivity to Lean's kernel. The build needs no
+external solver or floating-point computation to certify the result.
 
 The fixed-direction checker, polynomial arithmetic, octahedral symmetries
 and proof loading adapt work from
