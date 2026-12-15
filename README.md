@@ -40,21 +40,29 @@ To check a single solid, run `lake build` with its target name, for example
 
 ## Compile times and tree sizes
 
-| Solid | Compile time | Global nodes | Global leaves | Max depth | Local checks |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Rhombicosidodecahedron | 1 min 28 s | 39,602 | 19,804 | 46 | 7,936 leaves |
-| Deltoidal hexecontahedron | 3 min 12 s | 48,384 | 24,195 | 50 | 6,825 leaves |
-| Snub cube | 1 min 18 s | 25,388 | 12,697 | 36 | 39 blocks |
-| Snub dodecahedron | 2 min 0 s | 41,564 | 20,785 | 37 | None |
-| Pentagonal hexecontahedron | 2 min 27 s | 62,496 | 31,251 | 28 | None |
+| Solid | Compile time | Global nodes | Global leaves | Max depth | Local checks | Tree bytes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Rhombicosidodecahedron | 1 min 28 s | 39,602 | 19,804 | 46 | 7,936 leaves | 146,479 |
+| Deltoidal hexecontahedron | 3 min 12 s | 48,384 | 24,195 | 50 | 6,825 leaves | 173,252 |
+| Snub cube | 1 min 18 s | 25,388 | 12,697 | 36 | 39 blocks | 765,827 |
+| Snub dodecahedron | 2 min 0 s | 41,564 | 20,785 | 37 | None | 1,422,161 |
+| Pentagonal hexecontahedron | 2 min 27 s | 62,496 | 31,251 | 28 | None | 2,176,160 |
 
 Each solid has six global binary trees. Nodes include splits and leaves.
 Depth counts splits from a root. Local checks are counted once even when
 several global leaves invoke them. The RID count includes 313 corner leaves
 and 7,623 other local leaves. The snub cube uses a separate cover of 39
 blocks for the exact contacts. The two remaining proofs cover all cases
-in their global trees. Run [`python3 scripts/tree_stats.py`](scripts/tree_stats.py)
-to reproduce the counts from the Lean sources.
+in their global trees.
+
+**Tree bytes** counts the uncompressed UTF-8 contents of all global and
+local tree strings, including spaces, batch references and batch data.
+It excludes surrounding Lean code, separate contact tables and the snub
+cube's 39 blocks. The RID and deltoidal proofs reconstruct supporting
+normals from vertex indices. The other three store numeric witnesses
+directly in the trees, which takes more bytes per leaf.
+Run [`python3 scripts/tree_stats.py`](scripts/tree_stats.py) to reproduce
+the counts from the Lean sources.
 
 Times are wall-clock measurements on a Ryzen 9 5950X with 16 logical CPUs
 available, using Lean 4.36.0 and cached Mathlib. The initial
