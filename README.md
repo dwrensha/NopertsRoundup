@@ -42,7 +42,7 @@ To check a single solid, run `lake build` with its target name, for example
 
 | Solid | Compile time | Global nodes | Global leaves | Max depth | Local checks |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Rhombicosidodecahedron | 7 min 26 s | 39,602 | 19,804 | 46 | 7,936 leaves |
+| Rhombicosidodecahedron | 1 min 28 s | 39,602 | 19,804 | 46 | 7,936 leaves |
 | Deltoidal hexecontahedron | 3 min 12 s | 48,384 | 24,195 | 50 | 6,825 leaves |
 | Snub cube | 1 min 18 s | 25,388 | 12,697 | 36 | 39 blocks |
 | Snub dodecahedron | 2 min 0 s | 41,564 | 20,785 | 37 | None |
@@ -63,8 +63,8 @@ The snub cube and snub dodecahedron each include the cost of building
 the shared packed checker. The pentagonal hexecontahedron reuses that
 checker and the snub dodecahedron geometry.
 
-We timed three sequences in separate fresh build directories.
-For the deltoidal hexecontahedron and RID, run
+For the deltoidal hexecontahedron and RID, either target can be timed
+directly after building `Nopert` in a fresh build directory.
 
 ```sh
 lake exe cache get
@@ -128,8 +128,8 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 The RID and deltoidal proof sources and accompanying notes come from
 [Noperthedron](https://github.com/jcreedcmu/Noperthedron), branch
 `research/deltoidal-hexecontahedron`, commit
-`12384b0c41342c2c322d84aaa14c6af37a7759ac`. The imported Lean files are
-unchanged. The notes have been adapted to this project's layout.
+`12384b0c41342c2c322d84aaa14c6af37a7759ac`. This project parallelizes
+the RID contact checks and adapts the notes to the new layout.
 
 The [snub cube notes](docs/snub-cube.md#checking-and-provenance) describe
 the proof and its use of code from NopertTriakisTetrahedron and Noperthedron.

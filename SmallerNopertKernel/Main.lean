@@ -1,9 +1,7 @@
 module
 public import SmallerNopert.RID.Standard
 public import SmallerNopert.RID.Bridge
-public import SmallerNopertKernel.Diagonal
-public import SmallerNopertKernel.Upper
-public import SmallerNopertKernel.Lower
+public import SmallerNopertKernel.ContactAll
 public import SmallerNopert.PolyhedronStatement
 public import SmallerNopert.Separation.Sound
 public import SmallerNopertKernel.All

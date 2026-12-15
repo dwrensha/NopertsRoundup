@@ -1,0 +1,22 @@
+module
+public import SmallerNopertKernel.Contact0
+public import SmallerNopertKernel.Contact1
+public import SmallerNopertKernel.Contact2
+public import SmallerNopertKernel.Contact3
+public import SmallerNopertKernel.Contact4
+public import SmallerNopertKernel.Contact5
+public import SmallerNopertKernel.Contact6
+public import SmallerNopertKernel.Contact7
+public import SmallerNopertKernel.Contact8
+public import SmallerNopertKernel.Contact9
+public import SmallerNopertKernel.Contact10
+public import SmallerNopertKernel.Contact11
+public import SmallerNopertKernel.Contact12
+public import SmallerNopertKernel.Contact13
+public import SmallerNopertKernel.Contact14
+public import SmallerNopertKernel.Contact15
+public meta import SmallerNopertKernel.Contacts
+
+set_option Elab.async false
+set_option maxHeartbeats 0
+rid_contact_roots

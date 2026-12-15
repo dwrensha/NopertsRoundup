@@ -60,6 +60,14 @@ shared between the global boxes that refer to them. The plans are search
 results. Lean's kernel checks their arithmetic, their coverage, and the
 geometric implications. The build uses only the checked-in Lean sources.
 
+The [contact checker](../SmallerNopertKernel/Contacts.lean) splits the
+66 trees into 888 subtrees of at most 16 leaves each. Sixteen Lake
+workers check these subtrees by reflexivity, using one precomputed
+coefficient table per chart. Lean verifies each table against its
+defining formula. At each split, `contact_join` requires proofs for
+the two halves of the parent box. Joining the subtrees this way gives
+the same coverage theorem for each chart as checking whole roots.
+
 The contact analysis was informed by the
 [blow-up construction in Nopert.jl](https://github.com/oscardssmith/Nopert.jl/blob/2188a85a6744926c9033d6d3b38f022965974496/src/blowup.jl)
 and its [rhombicosidodecahedron experiments](https://github.com/oscardssmith/Nopert.jl/tree/2188a85a6744926c9033d6d3b38f022965974496/scripts/rhombi).
