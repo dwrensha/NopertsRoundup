@@ -1,0 +1,31 @@
+name = "NopertsRoundup"
+license = "Apache-2.0"
+defaultTargets = ["NopertsRoundup"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.style.multiGoal = true
+weak.linter.style.cdot = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# The two proofs share the Rupert definitions, Cayley bounds and icosahedral geometry.
+[[lean_lib]]
+name = "Nopert"
+globs = ["Nopert", "Noperthedron.+", "Cayley.+", "SmallerNopert.+"]
+
+[[lean_lib]]
+name = "Rhombicosidodecahedron"
+globs = ["Rhombicosidodecahedron", "SmallerNopertKernel.+"]
+
+[[lean_lib]]
+name = "DeltoidalHexecontahedron"
+globs = ["DeltoidalHexecontahedron", "Deltoidal.+", "DeltoidalKernel.+"]
+
+[[lean_lib]]
+name = "NopertsRoundup"
