@@ -14,7 +14,7 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "v4.36.0"
 
-# The two proofs share the Rupert definitions, Cayley bounds and icosahedral geometry.
+# Shared Rupert definitions, Cayley bounds and icosahedral geometry.
 [[lean_lib]]
 name = "Nopert"
 globs = ["Nopert", "Noperthedron.+", "Cayley.+", "SmallerNopert.+"]
@@ -26,6 +26,9 @@ globs = ["Rhombicosidodecahedron", "SmallerNopertKernel.+"]
 [[lean_lib]]
 name = "DeltoidalHexecontahedron"
 globs = ["DeltoidalHexecontahedron", "Deltoidal.+", "DeltoidalKernel.+"]
+
+[[lean_lib]]
+name = "SnubCube"
 
 [[lean_lib]]
 name = "NopertsRoundup"

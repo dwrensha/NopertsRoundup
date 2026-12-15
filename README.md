@@ -9,9 +9,9 @@ strictly inside the other.
 | --- | --- | ---: | --- |
 | Rhombicosidodecahedron (RID) | [`Rhombicosidodecahedron`](Rhombicosidodecahedron.lean) | [60](SmallerNopert/RID/Standard.lean) | [Proof notes](docs/rhombicosidodecahedron.md) |
 | Deltoidal hexecontahedron | [`DeltoidalHexecontahedron`](DeltoidalHexecontahedron.lean) | [62](Deltoidal/Standard.lean) | [Proof notes](docs/deltoidal-hexecontahedron.md) |
+| Snub cube | [`SnubCube`](SnubCube.lean) | [24](SnubCube/Geometry.lean) | [Proof notes](docs/snub-cube.md) |
 
-The snub cube, snub dodecahedron and pentagonal hexecontahedron are planned
-additions.
+The snub dodecahedron and pentagonal hexecontahedron are planned additions.
 
 ## Build
 
@@ -22,12 +22,38 @@ lake exe cache get
 lake build
 ```
 
-To check one proof, use `lake build Rhombicosidodecahedron` or
-`lake build DeltoidalHexecontahedron`. Both targets include their certificate
-plans in the Lean sources. The kernel checks the reconstructed proofs.
-Each target prints the original theorem's axioms and fails if the public
-`not_rupert` theorem depends on any axiom outside `propext`, `Classical.choice`
-and `Quot.sound`.
+To check a single solid, run `lake build` with its target name, for example
+`lake build SnubCube`. All three targets include their certificate plans in
+the Lean sources. The kernel checks the reconstructed proofs. Each build
+prints the theorem's axioms and fails if the public `not_rupert` theorem
+depends on any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
+
+## Compile times and tree sizes
+
+| Solid | Compile time | Global nodes | Global leaves | Max depth | Local checks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Rhombicosidodecahedron | 7 min 26 s | 39,602 | 19,804 | 46 | 7,936 leaves |
+| Deltoidal hexecontahedron | 3 min 12 s | 48,384 | 24,195 | 50 | 6,825 leaves |
+| Snub cube | 15 min 30 s | 74,272 | 37,139 | 48 | 39 blocks |
+
+Each solid has six global binary trees. Nodes include splits and leaves.
+Depth counts splits from a root. Local checks are counted once even when
+several global leaves invoke them. The RID count includes 313 corner leaves
+and 7,623 other local leaves. The snub cube uses a separate cover of 39
+blocks for the exact contacts.
+
+Times are wall-clock measurements on a Ryzen 9 5950X with 16 logical CPUs
+available, using Lean 4.36.0 and cached Mathlib. Each target was built once
+in sequence with no prior build of that solid. The shared `lake build Nopert`
+took 1 min 1 s and is excluded from the rows. To repeat the measurements
+in a fresh checkout after `lake exe cache get`, run
+
+```sh
+lake build Nopert
+time lake build DeltoidalHexecontahedron
+time lake build Rhombicosidodecahedron
+time lake build SnubCube
+```
 
 ## Use the results
 
@@ -36,6 +62,7 @@ import NopertsRoundup
 
 #check (Rhombicosidodecahedron.not_rupert : ¬ IsRupert Rhombicosidodecahedron.vertices)
 #check (DeltoidalHexecontahedron.not_rupert : ¬ IsRupert DeltoidalHexecontahedron.vertices)
+#check (SnubCube.not_rupert : ¬ IsRupert SnubCube.vertices)
 ```
 
 Each solid also exports `card_vertices`. Import the individual module to use
@@ -44,8 +71,8 @@ the Euclidean space notation and the axiom check.
 
 ## Shared code
 
-`lake build Nopert` builds the supporting library without either final
-certificate check. The original module names are preserved.
+`lake build Nopert` builds the supporting library without the final
+certificate checks. The original module names are preserved.
 
 - [Noperthedron](Noperthedron) defines the Rupert property and basic geometry.
 - [Cayley](Cayley) provides rotation coordinates and polynomial bounds.
@@ -57,11 +84,14 @@ certificate check. The original module names are preserved.
 
 Licensed under the [Apache License, Version 2.0](LICENSE).
 
-The proof sources and accompanying notes come from
+The RID and deltoidal proof sources and accompanying notes come from
 [Noperthedron](https://github.com/jcreedcmu/Noperthedron), branch
 `research/deltoidal-hexecontahedron`, commit
 `12384b0c41342c2c322d84aaa14c6af37a7759ac`. The imported Lean files are
 unchanged. The notes have been adapted to this project's layout.
+
+The [snub cube notes](docs/snub-cube.md#checking-and-provenance) describe
+the new proof and its use of code from NopertTriakisTetrahedron and Noperthedron.
 
 Upstream credits include [NopertTriakisTetrahedron](https://github.com/dwrensha/NopertTriakisTetrahedron)
 for the Cayley matrix code and
