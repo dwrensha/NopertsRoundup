@@ -44,7 +44,5 @@ theorem deltoidalHexecontahedron_not_rupert : ¬ IsRupert deltoidalHexecontahedr
     · exact root_4
     · exact root_5
 
-#print axioms deltoidalHexecontahedron_not_rupert
-
 end SmallerNopert.DH
 end

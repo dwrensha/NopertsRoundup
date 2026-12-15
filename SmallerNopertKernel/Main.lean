@@ -48,8 +48,6 @@ theorem regularRID_nonRupert : ¬ IsRupert RID.regularRID :=
 
 theorem exists_nonRupert : ExistsNonRupertPolyhedron :=
   exists_nonRupert_of_hull candidate_nonRupert
-#print axioms regularRID_nonRupert
-#print axioms candidate_nonRupert
-#print axioms exists_nonRupert
+
 end SmallerNopert.CompleteProof
 end
