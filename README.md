@@ -16,13 +16,19 @@ strictly inside the other.
 ## Related work
 
 [Tom 7’s Noperts](https://github.com/tom7/noperts) includes Lean
-verifications for the snub dodecahedron and the deltoidal and pentagonal
-hexecontahedra. Tom Murphy’s notes also helped us identify the continuous
-family of contacts in our [snub cube proof](docs/snub-cube.md#checking-and-provenance).
+verifications for the snub cube, snub dodecahedron, deltoidal hexecontahedron
+and pentagonal hexecontahedron. Tom Murphy’s [snub cube notes](https://github.com/tom7/noperts/blob/3a6a43eb9092b857b850feb87c90975e6111b495/snub-cube.md)
+helped us identify the continuous family of contacts in
+[our proof](docs/snub-cube.md#exact-contacts).
 
-Noperts Roundup focuses on kernel-only proofs. All five solids have
-self-contained certificates in the Lean sources, so Lean’s kernel can
-check each proof without external data files.
+For those four solids, Lean’s kernel checks Tom’s proof that valid
+certificates rule out a Rupert passage. His [verifier](https://github.com/tom7/noperts/blob/3a6a43eb9092b857b850feb87c90975e6111b495/snub-cube.md#what-is-proved-and-what-is-verified)
+checks the external certificate data using natively compiled Lean code.
+That step relies on the Lean compiler and runtime.
+
+Noperts Roundup gives kernel-only proofs for all five solids. The
+certificates are embedded in the Lean sources, and Lean’s kernel checks
+the certificate computations as part of each proof.
 
 ## Build
 
