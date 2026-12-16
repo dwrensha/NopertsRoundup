@@ -101,7 +101,7 @@ theorem support_deg (e : PE) : ∀ m ∈ e.mv.support, ∀ i, m i ≤ e.deg i :=
   | mul a b iha ihb =>
     intro m hm i
     obtain ⟨p, hp, q, hq, rfl⟩ := Finset.mem_add.1 (support_mul _ _ hm)
-    simp only [Finsupp.add_apply, deg]
+    simp only [add_apply, deg]
     exact Nat.add_le_add (iha p hp i) (ihb q hq i)
 
 /-! ## The `ℓ¹` norm of the coefficients -/
