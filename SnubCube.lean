@@ -3,7 +3,7 @@ module
 public import Nopert
 public import SnubCube.Reduction
 public import SnubCube.TreeSound
-public import SnubCube.All
+public import SnubCube.Certificates.All
 
 namespace SnubCube
 

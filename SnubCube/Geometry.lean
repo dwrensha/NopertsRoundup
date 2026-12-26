@@ -1,8 +1,8 @@
 module
 public import SnubCube.Tribonacci
 public import SnubCube.Check
-public import Cayley.Soundness.CayleyMatrix
-public import Cayley.Soundness.Shadow
+public import Nopert.Cayley.Soundness.CayleyMatrix
+public import Nopert.Cayley.Soundness.Shadow
 
 @[expose] public section
 namespace SnubCube

@@ -2,7 +2,7 @@ module
 
 public import Nopert
 public import SnubDodecahedron.Geometry
-public import SnubDodecahedron.All
+public import SnubDodecahedron.Certificates.All
 
 namespace SnubDodecahedron
 

@@ -37,7 +37,7 @@ such inequalities with $\sum u=\sum v=0$. Adding them cancels both
 translation coordinates. It suffices to prove that the sum of the inner
 scores reaches or exceeds the sum of the outer maxima.
 
-The six [global trees](../SnubCube/Plan.lean) have 12,697 leaves.
+The six [global trees](../SnubCube/Certificates/Plan.lean) have 12,697 leaves.
 
 | Leaves | Check |
 | ---: | --- |
@@ -52,13 +52,13 @@ upper bound on the box, even when the maximizing vertex changes. Both
 support checks clear the positive Cayley denominator and use the same
 [integer coefficient test](../SnubCube/Kron.lean) on the closed box.
 
-Most leaves use the [packed checker](../IcoChiral/Check.lean) shared
+Most leaves use the [packed checker](../Nopert/Chiral/Check.lean) shared
 with the snub dodecahedron and its dual. Lean [bounds the error](../SnubCube/Packed.lean)
 in each coordinate by one unit after scaling by $10^{16}$. The loader
 proposes four support bounds per direction. At each corner, a single
-[bit mask](../IcoChiral/Packed.lean) checks the bound against all 24 vertices.
+[bit mask](../Nopert/Chiral/Packed.lean) checks the bound against all 24 vertices.
 The rounding errors cancel when comparing a vertex with itself, and the
-[rotation error](../IcoChiral/Error.lean) vanishes at radius zero.
+[rotation error](../Nopert/Chiral/Error.lean) vanishes at radius zero.
 
 At some view corners two distinct vertices tie for the maximum at
 radius zero. The allowance for their rounding errors would lose this
@@ -74,7 +74,7 @@ The difficult family in the positive $z$ chart has $x=y=q=0$ and
 
 $$H = pt^2 - 1 - z(p+t^2) = 0.$$
 
-Near this family, the [39 local blocks](../SnubCube/Blocks.lean) use
+Near this family, the [39 local blocks](../SnubCube/Certificates/Blocks.lean) use
 directions $(a+bq,c)$. We balance $a,b,c$ separately. This allows the
 directions to follow the changing view while keeping the translation
 sum zero. The [local cover](../SnubCube/Cover.lean) splits at changes
@@ -102,7 +102,7 @@ split coordinates for small subtrees.
 The 12 `Batch` modules store the resulting subtrees. A `C` leaf uses
 the packed test and a `T` leaf uses the three-model test. Four
 `BlockChecks` modules check the 39 local blocks in parallel with the
-global trees. The [loader](../SnubCube/Load.lean) reconstructs subtrees
+global trees. The [loader](../SnubCube/Certificates/Load.lean) reconstructs subtrees
 and submits proofs by reflexivity to Lean's kernel. The build needs no
 external solver or floating-point computation to certify the result.
 

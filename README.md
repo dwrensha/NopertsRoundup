@@ -1,14 +1,14 @@
 # Noperts Roundup
 
 Lean 4 proofs that specific convex polyhedra lack the
-[Rupert property](Noperthedron/MainTheorem.lean). For each solid, the theorem
+[Rupert property](Nopert/Geometry/Basic.lean). For each solid, the theorem
 rules out any two rotations and planar translation that put one projection
 strictly inside the other.
 
 | Solid | Lake target and Lean import | Vertices | Proof |
 | --- | --- | ---: | --- |
-| Rhombicosidodecahedron (RID) | [`Rhombicosidodecahedron`](Rhombicosidodecahedron.lean) | [60](RID/Standard.lean) | [Proof notes](docs/rhombicosidodecahedron.md) |
-| Deltoidal hexecontahedron | [`DeltoidalHexecontahedron`](DeltoidalHexecontahedron.lean) | [62](Deltoidal/Standard.lean) | [Proof notes](docs/deltoidal-hexecontahedron.md) |
+| Rhombicosidodecahedron (RID) | [`Rhombicosidodecahedron`](Rhombicosidodecahedron.lean) | [60](Rhombicosidodecahedron/Standard.lean) | [Proof notes](docs/rhombicosidodecahedron.md) |
+| Deltoidal hexecontahedron | [`DeltoidalHexecontahedron`](DeltoidalHexecontahedron.lean) | [62](DeltoidalHexecontahedron/Standard.lean) | [Proof notes](docs/deltoidal-hexecontahedron.md) |
 | Snub cube | [`SnubCube`](SnubCube.lean) | [24](SnubCube/Geometry.lean) | [Proof notes](docs/snub-cube.md) |
 | Snub dodecahedron | [`SnubDodecahedron`](SnubDodecahedron.lean) | [60](SnubDodecahedron/Geometry.lean) | [Proof notes](docs/chiral-icosahedral.md#snub-dodecahedron) |
 | Pentagonal hexecontahedron | [`PentagonalHexecontahedron`](PentagonalHexecontahedron.lean) | [92](PentagonalHexecontahedron/Geometry.lean) | [Proof notes](docs/chiral-icosahedral.md#pentagonal-hexecontahedron) |
@@ -74,9 +74,10 @@ Times are wall-clock measurements on a Ryzen 9 5950X with 16 logical CPUs
 available, using Lean 4.36.0 and cached Mathlib. The initial
 `lake build Nopert` took 38 s and is excluded from each run. The RID
 time includes building the RID vertex table and geometry.
-The snub cube and snub dodecahedron each include the cost of building
-the shared packed checker. The pentagonal hexecontahedron reuses that
-checker and the snub dodecahedron geometry.
+These measurements predate the module reorganization. The snub cube and
+snub dodecahedron times each include the packed checker, which now builds
+with `lake build Nopert`. The pentagonal hexecontahedron reuses the snub
+dodecahedron geometry.
 
 For the deltoidal hexecontahedron and RID, either target can be timed
 directly after building `Nopert` in a fresh build directory.
@@ -124,36 +125,38 @@ the Euclidean space notation and the axiom check.
 ## Finding and reusing proofs
 
 `lake build Nopert` builds the shared library. Import the modules you
-need from [Noperthedron](Noperthedron) for basic geometry and the Rupert
-property, or [Cayley](Cayley) for rotation coordinates and polynomial bounds.
+need from [Geometry](Nopert/Geometry) for the Rupert property and Euclidean
+geometry, or [Cayley](Nopert/Cayley) for rotation coordinates and polynomial
+bounds.
 
-For a solid with icosahedral symmetry, start with [Icosahedral](Icosahedral).
+For a solid with icosahedral symmetry, start with [Icosahedral](Nopert/Icosahedral).
 
-- [Rotations](Icosahedral/Rotations.lean) defines the 60 rotations.
+- [Rotations](Nopert/Icosahedral/Rotations.lean) defines the 60 rotations.
   Prove that they preserve your vertex set. Then
-  [ChamberOrbit](Icosahedral/ChamberOrbit.lean) puts a viewing direction
-  in a fundamental chamber and [Reduction](Icosahedral/Reduction.lean)
+  [ChamberOrbit](Nopert/Icosahedral/ChamberOrbit.lean) puts a viewing direction
+  in a fundamental chamber and [Reduction](Nopert/Icosahedral/Reduction.lean)
   bounds the Cayley coordinates of a maximal-trace rotation.
-- [Separation](Icosahedral/Separation) gives bounds for separating
-  projections using supporting normals. [Contact](Icosahedral/Contact)
+- [Separation](Nopert/Icosahedral/Separation) gives bounds for separating
+  projections using supporting normals. [Contact](Nopert/Icosahedral/Contact)
   supplies interval arithmetic and local coordinate frames for poses
   near contact.
 
-The [RID](RID) and [deltoidal](Deltoidal) proofs each supply their own
-vertices, symmetry proofs, and contact cases. Their Lean namespaces are
-`Icosahedral.RID` and `Icosahedral.DH`. [RIDKernel](RIDKernel) and
-[DeltoidalKernel](DeltoidalKernel) decode and check the certificates.
-To follow either proof from the final theorem back to its checks, start
-with [RIDKernel/Main.lean](RIDKernel/Main.lean) or
-[DeltoidalKernel/Main.lean](DeltoidalKernel/Main.lean).
+Each solid has its own directory with a `Certificates/` subdirectory for
+the plans, batches and their checks. The [RID](Rhombicosidodecahedron)
+and [deltoidal](DeltoidalHexecontahedron) proofs use the Lean namespaces
+`Icosahedral.RID` and `Icosahedral.DH`. To follow either proof back to the
+checks, start with [RID](Rhombicosidodecahedron/Certificates/Main.lean)
+or [deltoidal](DeltoidalHexecontahedron/Certificates/Main.lean) certificate assembly.
 
-The [snub cube](SnubCube) and [IcoChiral](IcoChiral) modules share box
-splitting, polynomial bounds and packed support checks. IcoChiral also
-supplies the symmetry reduction for the [snub dodecahedron and its dual](docs/chiral-icosahedral.md).
+[Chiral](Nopert/Chiral) contains the packed support checks shared by the
+snub cube, snub dodecahedron and pentagonal hexecontahedron. These checks
+use the polynomial and box arithmetic in [SnubCube](SnubCube).
+[Icosahedral/Chiral](Nopert/Icosahedral/Chiral) supplies the symmetry
+reduction for the [snub dodecahedron and its dual](docs/chiral-icosahedral.md).
 
 After `lake build`, run [`lake env lean scripts/check_imports.lean`](scripts/check_imports.lean)
-to check that the shared library and other proofs stay independent of
-the RID and deltoidal proofs.
+to check that the RID and deltoidal proofs remain isolated and that no
+solid directly imports another solid's certificates.
 
 ## License and provenance
 

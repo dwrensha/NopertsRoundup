@@ -1,5 +1,5 @@
 module
-public import IcoChiral.Check
+public import Nopert.Chiral.Check
 
 /-! Use the packed single-grid checker wherever its rounding allowance fits.
 The three-model test also handles exact ties between distinct vertices. -/

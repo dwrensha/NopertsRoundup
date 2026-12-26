@@ -1,7 +1,7 @@
 module
 
 public import Nopert
-public import RIDKernel.Main
+public import Rhombicosidodecahedron.Certificates.Main
 
 namespace Rhombicosidodecahedron
 

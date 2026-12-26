@@ -1,5 +1,5 @@
 module
-public import IcoChiral.Orbit
+public import Nopert.Icosahedral.Chiral.Orbit
 public import SnubDodecahedron.Grid
 
 /-! The snub dodecahedron in the standard icosahedral frame. The

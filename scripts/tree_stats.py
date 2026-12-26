@@ -49,7 +49,7 @@ def chart_leaves(plans):
 
 
 def report(name, folder, charts=(), blocks=0):
-    folder = ROOT / folder
+    folder = ROOT / folder / "Certificates"
     roots = strings(folder / "Plan.lean")
     local_plans = [s for path in charts for s in strings(path)]
     trees = [s.split() for s in roots]
@@ -74,11 +74,11 @@ def report(name, folder, charts=(), blocks=0):
 
 if __name__ == "__main__":
     print(f"{'Solid':28}   Nodes  Leaves Depth  Local Tree bytes  Global leaf types")
-    report("Rhombicosidodecahedron", "RIDKernel",
-           charts=["RID/Contact/Plan.lean"])
-    report("Deltoidal hexecontahedron", "DeltoidalKernel",
-           charts=(ROOT / "DeltoidalKernel").glob("Chart*.lean"))
-    blocks = (ROOT / "SnubCube/Blocks.lean").read_text()
+    report("Rhombicosidodecahedron", "Rhombicosidodecahedron",
+           charts=["Rhombicosidodecahedron/Certificates/ContactPlan.lean"])
+    report("Deltoidal hexecontahedron", "DeltoidalHexecontahedron",
+           charts=(ROOT / "DeltoidalHexecontahedron/Certificates").glob("Chart*.lean"))
+    blocks = (ROOT / "SnubCube/Certificates/Blocks.lean").read_text()
     report("Snub cube", "SnubCube", blocks=len(re.findall(r"^def block\d+ :", blocks, re.M)))
     report("Snub dodecahedron", "SnubDodecahedron")
     report("Pentagonal hexecontahedron", "PentagonalHexecontahedron")

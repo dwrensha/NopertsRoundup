@@ -1,4 +1,5 @@
 module
+public import Nopert.Chiral.Boxes
 public import SnubCube.Cover
 public import SnubCube.Packed
 

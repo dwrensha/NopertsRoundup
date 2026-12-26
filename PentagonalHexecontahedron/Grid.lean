@@ -1,5 +1,5 @@
 module
-public import IcoChiral.Check
+public import Nopert.Chiral.Check
 
 /- Scaled coordinates in orbit order. Grid validity and the error
 relative to the exact seed are proved separately in Geometry. -/

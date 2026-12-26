@@ -1,6 +1,6 @@
 module
 
-public import Noperthedron.Rupert.Basic
+public import Nopert.Geometry.Basic
 public meta import Lean.Elab.Command
 public meta import Lean.Util.CollectAxioms
 

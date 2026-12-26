@@ -2,7 +2,7 @@ module
 
 public import Nopert
 public import PentagonalHexecontahedron.Faces
-public import PentagonalHexecontahedron.All
+public import PentagonalHexecontahedron.Certificates.All
 
 namespace PentagonalHexecontahedron
 

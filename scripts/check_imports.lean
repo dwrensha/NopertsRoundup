@@ -5,17 +5,20 @@ import Lean
    Inspect Lean's import graph, including private and meta imports. -/
 open Lean
 
-private def owner (m : Name) : Option Name :=
+-- The two achiral proofs are self-contained. The other solids share some
+-- geometry and checker code, but each proof owns its certificates.
+private def proofOnly (m : Name) : Bool :=
   match m.getRoot with
-  | `RID | `RIDKernel | `Rhombicosidodecahedron => some `Rhombicosidodecahedron
-  | `Deltoidal | `DeltoidalKernel | `DeltoidalHexecontahedron => some `DeltoidalHexecontahedron
-  | _ => none
+  | `Rhombicosidodecahedron | `DeltoidalHexecontahedron => true
+  | `SnubCube | `SnubDodecahedron | `PentagonalHexecontahedron =>
+    m == m.getRoot || (m.getRoot ++ `Certificates).isPrefixOf m
+  | _ => false
 
--- Only the umbrella module may import either proof from outside its own modules.
 run_cmd do
   let env ← getEnv
   for m in env.allImportedModuleNames, data in env.header.moduleData do
     for dep in data.imports do
-      if let some solid := owner dep.module then
-        unless owner m == some solid || (m == `NopertsRoundup && dep.module == solid) do
+      let solid := dep.module.getRoot
+      if proofOnly dep.module && m.getRoot != solid then
+        unless m == `NopertsRoundup && dep.module == solid do
           throwError "{m} imports {dep.module} outside the {solid} proof"

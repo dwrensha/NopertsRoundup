@@ -1,7 +1,7 @@
 module
 
 public import SnubCube.Symmetry
-public import Cayley.Soundness.Pose
+public import Nopert.Cayley.Soundness.Pose
 
 /-! Reduction to a projective view, a short Cayley vector and two
 translation coordinates. No symmetry that reverses chirality is used. -/

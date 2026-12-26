@@ -1,7 +1,7 @@
 module
 
 public import Nopert
-public import DeltoidalKernel.Main
+public import DeltoidalHexecontahedron.Certificates.Main
 
 namespace DeltoidalHexecontahedron
 

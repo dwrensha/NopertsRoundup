@@ -1,6 +1,6 @@
 module
 
-public import Noperthedron.Basic
+public import Nopert.Geometry.Projection
 
 /- Adapted from Noperthedron/SnubCube/Tribonacci.lean (Apache-2.0). -/
 @[expose] public section

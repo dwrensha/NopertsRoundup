@@ -1,7 +1,7 @@
 module
 public import SnubCube.Global
 public import SnubCube.Leaf
-public import IcoChiral.Cover
+public import Nopert.Chiral.Leaf
 
 /-! The packed support test only requires a cloud of vertices with certified
 coordinate error. The snub cube's own symmetry reduction supplies the poses. -/

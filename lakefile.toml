@@ -14,31 +14,24 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "v4.37.1"
 
-# Shared Rupert definitions, Cayley bounds and icosahedral geometry.
 [[lean_lib]]
 name = "Nopert"
-globs = ["Nopert", "Noperthedron.+", "Cayley.+", "Icosahedral.+"]
+globs = ["Nopert", "Nopert.+"]
 
 [[lean_lib]]
 name = "Rhombicosidodecahedron"
-globs = ["Rhombicosidodecahedron", "RID.+", "RIDKernel.+"]
 
 [[lean_lib]]
 name = "DeltoidalHexecontahedron"
-globs = ["DeltoidalHexecontahedron", "Deltoidal.+", "DeltoidalKernel.+"]
 
 [[lean_lib]]
 name = "SnubCube"
-
-[[lean_lib]]
-name = "NopertsRoundup"
-
-[[lean_lib]]
-name = "IcoChiral"
-globs = ["IcoChiral.+"]
 
 [[lean_lib]]
 name = "SnubDodecahedron"
 
 [[lean_lib]]
 name = "PentagonalHexecontahedron"
+
+[[lean_lib]]
+name = "NopertsRoundup"
