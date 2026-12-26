@@ -1,5 +1,5 @@
 module
-public import RID.PolyhedronStatement
+public import RID.Geometry
 
 @[expose] public section
 namespace Icosahedral.RID

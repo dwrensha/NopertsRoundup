@@ -2,7 +2,6 @@ module
 public import RID.Standard
 public import RID.Contact.Bridge
 public import RIDKernel.ContactAll
-public import RID.PolyhedronStatement
 public import RID.Separation.Sound
 public import RIDKernel.All
 
@@ -45,9 +44,6 @@ theorem table_nonRupert : ¬ IsRupert vertices := by
 /-- The standard rhombicosidodecahedron has no Rupert passage. -/
 theorem regularRID_nonRupert : ¬ IsRupert RID.regularRID :=
   RID.standard_of_table table_nonRupert
-
-theorem exists_nonRupert : ExistsNonRupertPolyhedron :=
-  exists_nonRupert_of_hull table_nonRupert
 
 end Icosahedral.RID.CompleteProof
 end
