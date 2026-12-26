@@ -1,11 +1,11 @@
 module
-public import SnubCube.Geometry
-public import SnubCube.Kron
+public import Nopert.Chiral.Kron
+public import Nopert.Cayley.Soundness.CayleyMatrix
 
 /- Adapted from NopertTriakisTetrahedron's Chart and GapSound (Apache-2.0).
 The view corners may have different supporting vertices. -/
 @[expose] public section
-namespace SnubCube.FD
+namespace Chiral
 open Finset Cayley
 noncomputable section
 set_option maxHeartbeats 2000000
@@ -172,13 +172,12 @@ def upper (vs : List V3) (b : Box) (ts : List Term) (t : ℕ → ℝ) : ℝ :=
 
 section
 variable {b : Box} {x t : ℕ → ℝ}
-theorem real_viewH (ht : ∀ i < 5, t i < 1) (vs : List V3) (ts : List Term) :
+theorem real_viewH (ht : ∀ i < 5, t i < 1) :
     let y := b.pt x t
     let PV := ∏ i ∈ range 5, (1 - t i) ^ b.vdeg i
     b.viewH.1.real (zOf t) * PV = (b.den : ℝ) * y 0 ∧
     b.viewH.2.1.real (zOf t) * PV = (b.den : ℝ) * y 1 ∧
-    b.viewH.2.2.real (zOf t) * PV = (b.den : ℝ) ∧
-    (outerH vs b ts).real (zOf t) * PV = upper vs b ts t := by
+    b.viewH.2.2.real (zOf t) * PV = (b.den : ℝ) := by
   intro y PV
   have a0 : (1 - t 0) ≠ 0 := by linarith [ht 0 (by norm_num)]
   have a1 : (1 - t 1) ≠ 0 := by linarith [ht 1 (by norm_num)]
@@ -186,9 +185,16 @@ theorem real_viewH (ht : ∀ i < 5, t i < 1) (vs : List V3) (ts : List Term) :
   have h1 := real_hom (b := b) (x := x) (i := 1) (by norm_num) (ht 1 (by norm_num))
   have o0 := real_one1 (ht 0 (by norm_num))
   have o1 := real_one1 (ht 1 (by norm_num))
-  simp only [PV,y,Box.viewH,Box.vdeg,Ex.real,h0,h1,o0,o1,prod_range_succ,prod_range_zero,
-    outerH,upper,mix]
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> (simp [zOf]; field_simp)
+  simp only [PV,y,Box.viewH,Box.vdeg,Ex.real,h0,h1,o0,o1,prod_range_succ,prod_range_zero]
+  refine ⟨?_, ?_, ?_⟩ <;> (simp; field_simp)
+
+theorem real_outerH (ht : ∀ i < 5, t i < 1) (vs : List V3) (ts : List Term) :
+    (outerH vs b ts).real (zOf t) * (∏ i ∈ range 5, (1 - t i) ^ b.vdeg i) = upper vs b ts t := by
+  have a0 : (1 - t 0) ≠ 0 := by linarith [ht 0 (by norm_num)]
+  have a1 : (1 - t 1) ≠ 0 := by linarith [ht 1 (by norm_num)]
+  simp only [Box.vdeg,Ex.real,prod_range_succ,prod_range_zero,outerH,upper,mix]
+  simp [zOf]
+  field_simp
 
 theorem real_liftH (ht : ∀ i < 5, t i < 1) :
     let y := b.pt x t
@@ -226,14 +232,14 @@ def gform (pv qv kv lo r0 r1 r2 : ℝ) (α β : ℝ × ℝ × ℝ) (U : ℝ) : �
 
 def castV (X : ℤ × ℤ × ℤ) : ℝ × ℝ × ℝ := (X.1, X.2.1, X.2.2)
 
-theorem real_gapE (b : Box) (ts : List Term) (vs : List V3) (z : ℕ → ℝ) :
-    (gapE b ts vs).real z =
+theorem real_gapPolynomial (b : Box) (ts : List Term) (vs : List V3) (outer : Ex) (z : ℕ → ℝ) :
+    (gapPolynomial b ts vs outer).real z =
       gform (b.viewH.1.real z) (b.viewH.2.1.real z) (b.viewH.2.2.real z) (b.liftH.1.real z)
         (b.liftH.2.1.real z) (b.liftH.2.2.1.real z) (b.liftH.2.2.2.real z)
         (castV (wsum (ts.map (·.w.1)) (ts.map fun t => vs.getD t.s (0,0,0))))
         (castV (wsum (ts.map (·.w.2)) (ts.map fun t => vs.getD t.s (0,0,0))))
-        ((outerH vs b ts).real z) := by
-  simp only [gapE, Ex.real, Ex.sub, dotE, dotC, gform, castV]
+        (outer.real z) := by
+  simp only [gapPolynomial, Ex.real, Ex.sub, dotE, dotC, gform, castV]
   push_cast
   ring
 
@@ -249,15 +255,27 @@ theorem deg_liftH (b : Box) (i : ℕ) :
     simp only [Box.liftH, Box.ldeg, hf, Ex.deg, Box.hom, one1] <;>
     refine ⟨?_, ?_, ?_, ?_⟩ <;> split_ifs <;> omega
 
-theorem deg_gapE (b : Box) (ts : List Term) (vs : List V3) (i : ℕ) :
-    (gapE b ts vs).deg i = b.vdeg i + 2 * b.ldeg i := by
+theorem deg_gapPolynomial (b : Box) (ts : List Term) (vs : List V3) (i : ℕ)
+    {outer : Ex} (h : outer.deg i = b.vdeg i) :
+    (gapPolynomial b ts vs outer).deg i = b.vdeg i + 2 * b.ldeg i := by
   obtain ⟨v1, v2, v3⟩ := deg_viewH b i
   obtain ⟨l0, l1, l2, l3⟩ := deg_liftH b i
-  have hh : (outerH vs b ts).deg i = b.vdeg i := by
-    simp only [outerH, Ex.deg, Box.vdeg]
-    split_ifs <;> omega
-  simp only [hh,gapE, Ex.deg, Ex.sub, dotE, dotC, v1, v2, v3, l0, l1, l2, l3]
+  simp only [h, gapPolynomial, Ex.deg, Ex.sub, dotE, dotC, v1, v2, v3, l0, l1, l2, l3]
   omega
+
+theorem deg_gapE (b : Box) (ts : List Term) (vs : List V3) (i : ℕ) :
+    (gapE b ts vs).deg i = b.vdeg i + 2 * b.ldeg i := by
+  apply deg_gapPolynomial
+  simp only [outerH, Ex.deg, Box.vdeg]
+  split_ifs <;> omega
+
+/-- The support gap is linear in the view coordinates and quadratic in the
+homogeneous rotation coordinates. -/
+theorem scale_gform (PV PL pv qv kv lo r0 r1 r2 : ℝ) (α β : ℝ × ℝ × ℝ) (U : ℝ) :
+    PV * PL ^ 2 * gform pv qv kv lo r0 r1 r2 α β U =
+      gform (pv * PV) (qv * PV) (kv * PV) (lo * PL) (r0 * PL) (r1 * PL) (r2 * PL) α β (U*PV) := by
+  unfold gform
+  ring
 
 theorem wsum_cons (w : ℤ) (ws : List ℤ) (X : ℤ × ℤ × ℤ) (Xs : List (ℤ × ℤ × ℤ)) :
     wsum (w :: ws) (X :: Xs) = (w * X.1 + (wsum ws Xs).1, w * X.2.1 + (wsum ws Xs).2.1,
@@ -304,7 +322,8 @@ theorem gap_nonneg {b : Box} {ts : List Term} {vs : List V3}
         (gapE b ts vs).real (fun i => t i / (1 - t i)) := by
     intro t ht
     have ht' : ∀ i < 5, t i < 1 := fun i hi => (ht i hi).2
-    obtain ⟨v1, v2, v3, v4⟩ := real_viewH (b := b) (x := x) ht' vs ts
+    obtain ⟨v1, v2, v3⟩ := real_viewH (b := b) (x := x) ht'
+    have v4 := real_outerH (b := b) ht' vs ts
     obtain ⟨l0, l1, l2, l3⟩ := real_liftH (b := b) (x := x) ht'
     have hprod : (∏ i ∈ range 5, (1 - t i) ^ (gapE b ts vs).deg i) =
         (∏ i ∈ range 5, (1 - t i) ^ b.vdeg i) * (∏ i ∈ range 5, (1 - t i) ^ b.ldeg i) ^ 2 := by
@@ -312,14 +331,9 @@ theorem gap_nonneg {b : Box} {ts : List Term} {vs : List V3}
       refine prod_congr rfl fun i _ => ?_
       rw [deg_gapE, pow_add, pow_mul']
     have hz : (fun i => t i / (1 - t i)) = zOf t := rfl
-    rw [hprod, hz, real_gapE]
+    rw [hprod, hz, gapE, real_gapPolynomial]
     simp only [F]
-    set PV := ∏ i ∈ range 5, (1 - t i) ^ b.vdeg i
-    set PL := ∏ i ∈ range 5, (1 - t i) ^ b.ldeg i
-    have key : ∀ pv qv kv lo r0 r1 r2 U : ℝ, PV * PL ^ 2 * gform pv qv kv lo r0 r1 r2 α β U =
-        gform (pv * PV) (qv * PV) (kv * PV) (lo * PL) (r0 * PL) (r1 * PL) (r2 * PL) α β (U*PV) := by
-      intro pv qv kv lo r0 r1 r2 U; simp only [gform]; ring
-    rw [key, v1, v2, v3, v4, l0, l1, l2, l3]
+    rw [scale_gform, v1, v2, v3, v4, l0, l1, l2, l3]
     simp only [gform]
     ring
   have h := Ex.nonneg_sound hok F hF hint (b.unit x) (fun i hi => Box.unit_mem hx i hi)
@@ -328,5 +342,5 @@ theorem gap_nonneg {b : Box} {ts : List Term} {vs : List V3}
   exact (mul_nonneg_iff_of_pos_left (pow_pos hd _)).mp h
 
 end
-end SnubCube.FD
+end Chiral
 end

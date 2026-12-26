@@ -1,15 +1,15 @@
 module
 public import SnubCube.Tribonacci
 public import SnubCube.Check
+public import Nopert.Chiral.Geometry
 public import Nopert.Cayley.Soundness.CayleyMatrix
 public import Nopert.Cayley.Soundness.Shadow
 
 @[expose] public section
 namespace SnubCube
+open Chiral
 open FD Cayley
 noncomputable section
-
-def vec (v : ℝ × ℝ × ℝ) : ℝ³ := !₂[v.1,v.2.1,v.2.2]
 
 /-- The signed permutations of (t,1,t²) with determinant -1, equivalently
 the rotational orbit of (t,1,-t²). This scales (1,1/t,t) by t. -/
@@ -58,9 +58,6 @@ theorem card_vertices : vertices.card = 24 := by
     rw [code_vertex,code_vertex] at he
     exact hc he
   simp [vertices,Finset.card_image_of_injective _ hinj]
-
-def score (p q u v : ℝ) (X : ℝ³) : ℝ :=
-  (-u*p-v*q)*X 0 + u*X 1 + v*X 2
 
 /-- Necessary strict support inequalities. Both translation components
 are retained because the solid is chiral. -/

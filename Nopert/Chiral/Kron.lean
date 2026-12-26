@@ -1,7 +1,7 @@
 module
 
-public import SnubCube.Check
-public import SnubCube.DPolySound
+public import Nopert.Chiral.Expressions
+public import Nopert.Chiral.DPolySound
 public import Mathlib.Topology.Algebra.Order.Polynomial
 public import Mathlib.Analysis.SpecificLimits.Basic
 
@@ -11,13 +11,13 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 /-!
 # Soundness of the Kronecker-packed sign tests
 
-`Ex.nonneg e` (in `Check.lean`) reads the signs of the coefficients of the
+`Ex.nonneg e` (in `Expressions.lean`) reads the signs of the coefficients of the
 polynomial `e` in `z₀ … z₄` off one integer. Here `zᵢ = tᵢ / (1 - tᵢ)`, so that
 `∏ (1 - tᵢ)^{dᵢ} · e(z)` is `e` in tensor Bernstein form; it extends continuously to the closed
 cube, where it is nonnegative once the coefficients are.
 -/
 
-namespace SnubCube.FD
+namespace Chiral
 
 /-- The real value of a polynomial expression. -/
 noncomputable def Ex.real (z : ℕ → ℝ) : Ex → ℝ
@@ -749,4 +749,4 @@ theorem Ex.nonneg_sound {e : Ex} (he : e.nonneg = true) (F : (ℕ → ℝ) → �
   exact evalB_nonneg 5 _ _ t (Ex.nonnegC_of_nonneg he) ht
 
 
-end SnubCube.FD
+end Chiral

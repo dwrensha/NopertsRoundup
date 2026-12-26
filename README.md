@@ -148,15 +148,21 @@ and [deltoidal](DeltoidalHexecontahedron) proofs use the Lean namespaces
 checks, start with [RID](Rhombicosidodecahedron/Certificates/Main.lean)
 or [deltoidal](DeltoidalHexecontahedron/Certificates/Main.lean) certificate assembly.
 
-[Chiral](Nopert/Chiral) contains the packed support checks shared by the
-snub cube, snub dodecahedron and pentagonal hexecontahedron. These checks
-use the polynomial and box arithmetic in [SnubCube](SnubCube).
-[Icosahedral/Chiral](Nopert/Icosahedral/Chiral) supplies the symmetry
-reduction for the [snub dodecahedron and its dual](docs/chiral-icosahedral.md).
+The snub cube, snub dodecahedron and pentagonal hexecontahedron share
+[Chiral](Nopert/Chiral). The `Chiral` namespace contains the polynomial
+[expressions](Nopert/Chiral/Expressions.lean), [sign test](Nopert/Chiral/Kron.lean)
+and [box subdivision](Nopert/Chiral/Boxes.lean). `Chiral.Packed` adds
+[support checks](Nopert/Chiral/Check.lean) for approximate vertex coordinates.
+[Icosahedral/Chiral](Nopert/Icosahedral/Chiral) specializes the search region
+and tree checker to icosahedral symmetry. The [snub cube](SnubCube) has
+its own search region and a [three-model check](SnubCube/Check.lean)
+for close comparisons.
 
 After `lake build`, run [`lake env lean scripts/check_imports.lean`](scripts/check_imports.lean)
-to check that the RID and deltoidal proofs remain isolated and that no
-solid directly imports another solid's certificates.
+to check that the shared library imports no solid modules. The only import
+between solid proofs is the pentagonal hexecontahedron's use of the
+[snub dodecahedron geometry](SnubDodecahedron/Geometry.lean) to define
+its polar dual.
 
 ## License and provenance
 

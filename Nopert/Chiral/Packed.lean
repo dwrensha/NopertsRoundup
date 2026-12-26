@@ -1,12 +1,12 @@
 module
 public import Nopert.Chiral.Check
-public import SnubCube.Kron
+public import Nopert.Chiral.Kron
 
 /-! A packed comparison is a simultaneous check of all support
 inequalities. Proving the lane bounds first excludes carries and borrows. -/
 @[expose] public section
-namespace IcoChiral
-open SnubCube.FD Finset
+namespace Chiral.Packed
+open Finset
 
 def small (v : V3) : Bool :=
   decide (|v.1| ≤ limit ∧ |v.2.1| ≤ limit ∧ |v.2.2| ≤ limit)
@@ -124,5 +124,5 @@ theorem test_sound {g : Grid} (hg : Valid g) {t : Term} (ht : t.s < g.n)
   unfold v
   split <;> rename_i heq <;> simp only [heq,ite_true,ite_false] at hnn ⊢ <;> linarith only [hnn]
 
-end IcoChiral
+end Chiral.Packed
 end

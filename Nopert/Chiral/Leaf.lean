@@ -4,9 +4,8 @@ public import Nopert.Chiral.Error
 /-! A nonempty, balanced list of strict inequalities contradicts the
 nonnegative polynomial bound, even with an arbitrary translation. -/
 @[expose] public section
-namespace IcoChiral
-open SnubCube.FD Cayley
-open SnubCube (score)
+namespace Chiral.Packed
+open Cayley
 noncomputable section
 set_option maxHeartbeats 3500000
 
@@ -114,5 +113,5 @@ theorem cert_sound (hg : Valid g) (hc : Close g W) (hx : b.InBox X) (hu : UnitBo
   exact not_lt_of_ge hg' hneg
 
 end
-end IcoChiral
+end Chiral.Packed
 end

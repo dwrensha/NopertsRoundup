@@ -4,6 +4,7 @@ public import SnubCube.Signs
 
 @[expose] public section
 namespace SnubCube.Contact
+open Chiral
 open Cayley FD
 noncomputable section
 set_option maxHeartbeats 3000000

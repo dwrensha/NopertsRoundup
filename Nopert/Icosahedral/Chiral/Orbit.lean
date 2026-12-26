@@ -5,8 +5,8 @@ public import Nopert.Icosahedral.Chiral.Interval
 orbits. A shorter list may be used when some stabilizers are nontrivial. -/
 @[expose] public section
 namespace IcoChiral
+open Chiral Chiral.Packed
 open Icosahedral Matrix
-open SnubCube.FD (V V3)
 
 def coord (p : V3) : Fin 3 → ℤ := ![p.1,p.2.1,p.2.2]
 
@@ -56,7 +56,7 @@ theorem grid_close {g : Grid} {v : Fin n → ℝ³} (hg : g.n = n)
   have hf := fits_bound (hT j k) (h j k)
   change |delta g (scaled (cloud v)) j k| ≤ 1
   simp only [delta,scaled,cloud_fin,PiLp.sub_apply,PiLp.smul_apply,smul_eq_mul]
-  fin_cases k <;> simpa [coord,point,V,SnubCube.vec,SnubCube.FD.castV] using hf
+  fin_cases k <;> simpa [coord,point,V,Chiral.vec,Chiral.castV] using hf
 
 theorem card_image {g : Grid} {v : Fin n → ℝ³} (hg : g.n = n)
     (hc : Close g (scaled (cloud v)))
@@ -66,7 +66,7 @@ theorem card_image {g : Grid} {v : Fin n → ℝ³} (hg : g.n = n)
       |(scale:ℝ)*v i k - coord (point g i) k| ≤ 1 := by
     have h := hc i (by rw [hg]; exact i.isLt) k
     simp only [delta,scaled,cloud_fin,PiLp.sub_apply,PiLp.smul_apply,smul_eq_mul] at h
-    fin_cases k <;> simpa [coord,point,V,SnubCube.vec,SnubCube.FD.castV] using h
+    fin_cases k <;> simpa [coord,point,V,Chiral.vec,Chiral.castV] using h
   have inj : Function.Injective v := by
     intro i j he
     by_contra hn

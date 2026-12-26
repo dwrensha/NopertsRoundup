@@ -6,6 +6,7 @@ the scaled gap is a linear combination of x, y, qz, a signed multiple
 of H, and a nonnegative remainder. -/
 @[expose] public section
 namespace SnubCube.Contact
+open Chiral
 open Cayley FD Matrix
 noncomputable section
 set_option maxHeartbeats 6000000

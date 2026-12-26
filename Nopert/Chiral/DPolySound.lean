@@ -1,6 +1,6 @@
 module
 
-public import SnubCube.DPoly
+public import Nopert.Chiral.DPoly
 public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Basic.Real.Basic
@@ -22,7 +22,7 @@ public import Mathlib.Tactic.IntervalCases
 on values.
 -/
 
-namespace SnubCube.FD.DP
+namespace Chiral.DP
 
 open Finset
 
@@ -130,4 +130,4 @@ theorem evalL_eq_sum (n : ℕ) (x : ℕ → ℝ) : ∀ l : List (DP n),
     simp only [List.getD_cons_zero, List.getD_cons_succ, pow_zero, mul_one, pow_succ]
     rw [add_comm]; congr 1; apply sum_congr rfl; intro j _; ring
 
-end SnubCube.FD.DP
+end Chiral.DP

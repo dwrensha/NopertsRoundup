@@ -9,6 +9,7 @@ outer regions we extract H = p*t²-1-z*(p+t²) from the gap.
 -/
 @[expose] public section
 namespace SnubCube.Contact
+open Chiral
 open FD
 
 structure Row where

@@ -10,18 +10,19 @@ public meta import Lean.AddDecl
 The split skeleton assigns subtrees to workers. Each worker submits the
 literal checker input and a proof by reflexivity to the kernel. -/
 namespace SnubCube.FD
+open Chiral
 open Lean Elab
 
 meta section
 
-open IcoChiral (listE boxE termE rowE term? makeRow reflTrue)
+open Chiral.Packed (listE boxE termE rowE term? makeRow reflTrue)
 
 private def treeE : Tree → Expr
   | .split i l r => mkApp3 (mkConst ``Tree.split) (mkRawNatLit i) (treeE l) (treeE r)
   | .hole => mkConst ``Tree.hole
   | .dom => mkConst ``Tree.dom
-  | .packed rs => mkApp (mkConst ``Tree.packed) (listE ``IcoChiral.Row (rs.map rowE))
-  | .cert ts => mkApp (mkConst ``Tree.cert) (listE ``FD.Term (ts.map termE))
+  | .packed rs => mkApp (mkConst ``Tree.packed) (listE ``Chiral.Packed.Row (rs.map rowE))
+  | .cert ts => mkApp (mkConst ``Tree.cert) (listE ``Chiral.Term (ts.map termE))
 
 private def leaves : Tree → Nat
   | .split _ l r => leaves l + leaves r

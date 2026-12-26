@@ -7,7 +7,7 @@ one pole over a general triangle, one on a threefold axis and one on a
 fivefold axis. Grid.poles lists one representative for each distinct image. -/
 @[expose] public section
 namespace PentagonalHexecontahedron
-open IcoChiral
+open IcoChiral Chiral.Packed
 open Icosahedral (phi rot gZ Golden evalM)
 open SnubDodecahedron (xi seed seedI seed_has xi_has xiI)
 open scoped Matrix

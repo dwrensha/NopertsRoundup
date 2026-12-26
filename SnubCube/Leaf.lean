@@ -3,6 +3,7 @@ public import SnubCube.Models
 
 @[expose] public section
 namespace SnubCube.FD
+open Chiral
 open Cayley
 noncomputable section
 set_option maxHeartbeats 3000000

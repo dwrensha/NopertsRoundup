@@ -7,6 +7,7 @@ public import Nopert.Cayley.Soundness.Pose
 translation coordinates. No symmetry that reverses chirality is used. -/
 @[expose] public section
 namespace SnubCube
+open Chiral
 open Matrix Cayley
 open scoped Matrix RealInnerProductSpace
 noncomputable section

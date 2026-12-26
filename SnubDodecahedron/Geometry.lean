@@ -7,7 +7,7 @@ coordinates use the cubic and seed from the Cartesian description in
 Noperthedron's snub dodecahedron work. -/
 @[expose] public section
 namespace SnubDodecahedron
-open IcoChiral
+open IcoChiral Chiral.Packed
 open Icosahedral (phi rot)
 noncomputable section
 set_option maxHeartbeats 0

@@ -50,7 +50,7 @@ At fixed directions the outer support is a maximum of affine functions
 of the view. Interpolation of the four corner maxima therefore gives an
 upper bound on the box, even when the maximizing vertex changes. Both
 support checks clear the positive Cayley denominator and use the same
-[integer coefficient test](../SnubCube/Kron.lean) on the closed box.
+[integer coefficient test](../Nopert/Chiral/Kron.lean) on the closed box.
 
 Most leaves use the [packed checker](../Nopert/Chiral/Check.lean) shared
 with the snub dodecahedron and its dual. Lean [bounds the error](../SnubCube/Packed.lean)

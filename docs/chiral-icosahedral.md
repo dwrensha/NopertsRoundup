@@ -105,12 +105,13 @@ Three details make the bound work even at the identity rotation.
 3. After clearing the positive Cayley denominator, the remaining
    [rotation error](../Nopert/Chiral/Error.lean) costs at most
    $32(|u|+|v|)\rho$ per term. This vanishes at $\rho=0$. The
-   [polynomial check](../Nopert/Chiral/Arithmetic.lean) then uses the snub
-   cube's Bernstein coefficient test on the entire closed box.
+   [polynomial check](../Nopert/Chiral/Arithmetic.lean) uses the shared
+   [Bernstein coefficient test](../Nopert/Chiral/Kron.lean) on the entire closed box.
 
 Each plan assigns subtrees to 16 batch modules. The
-[loader](../Nopert/Chiral/Load.lean) computes candidate support bounds and
-submits small subtrees for kernel reduction. Lean checks the bounds,
+[loader](../Nopert/Icosahedral/Chiral/Load.lean) uses the shared
+[support bounds](../Nopert/Chiral/Load.lean) to construct small subtrees
+for kernel reduction. Lean checks the bounds,
 the splits and the six roots. Replaying the proofs needs no search program.
 
 ## Sources

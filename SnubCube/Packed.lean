@@ -7,14 +7,15 @@ public import Nopert.Chiral.Leaf
 coordinate error. The snub cube's own symmetry reduction supplies the poses. -/
 @[expose] public section
 namespace SnubCube.FD
+open Chiral
 noncomputable section
 set_option maxHeartbeats 3500000
 
-theorem grid_valid : IcoChiral.Valid grid := by decide +kernel
+theorem grid_valid : Chiral.Packed.Valid grid := by decide +kernel
 
 def scaledVertex (i : ℕ) : ℝ³ := (10^16 : ℝ) • actual i
 
-theorem grid_close : IcoChiral.Close grid scaledVertex := by
+theorem grid_close : Chiral.Packed.Close grid scaledVertex := by
   obtain ⟨l,h⟩ := tribonacci_fine_enclosure
   have ht : |10^16*tribonacci - 18392867552141611| ≤ 1 := by
     rw [abs_le]; constructor <;> linarith
@@ -26,20 +27,20 @@ theorem grid_close : IcoChiral.Close grid scaledVertex := by
   have hu' := hn _ _ hu
   intro i hi k
   change i < 24 at hi
-  suffices aux : ∀ j : Fin 24, |IcoChiral.delta grid scaledVertex j k| ≤ 1 from aux ⟨i,hi⟩
+  suffices aux : ∀ j : Fin 24, |Chiral.Packed.delta grid scaledVertex j k| ≤ 1 from aux ⟨i,hi⟩
   intro j
   have hj : Fin.ofNat 24 (j:ℕ) = j := Fin.ext (Nat.mod_eq_of_lt j.isLt)
-  simp only [IcoChiral.delta,scaledVertex,actual,hj,PiLp.sub_apply,PiLp.smul_apply,smul_eq_mul]
+  simp only [Chiral.Packed.delta,scaledVertex,actual,hj,PiLp.sub_apply,PiLp.smul_apply,smul_eq_mul]
   norm_num at ht hu ht' hu'
   fin_cases j <;> fin_cases k <;>
     norm_num [grid,points,vertex,vec,V,castV,orbit,List.getD] <;> assumption
 
-theorem packed_sound {b : Box} {x : ℕ → ℝ} {rs : List IcoChiral.Row}
-    (hx : b.InBox x) (hu : IcoChiral.UnitBox b) (hρ : 0 ≤ x 4)
-    (ok : IcoChiral.cert grid b rs = true) :
+theorem packed_sound {b : Box} {x : ℕ → ℝ} {rs : List Chiral.Packed.Row}
+    (hx : b.InBox x) (hu : Chiral.UnitBox b) (hρ : 0 ≤ x 4)
+    (ok : Chiral.Packed.cert grid b rs = true) :
     ¬ Passage (x 0) (x 1) (b.rR x 0) (b.rR x 1) (b.rR x 2) := by
   rintro ⟨A,B,h⟩
-  apply IcoChiral.cert_sound grid_valid grid_close hx hu hρ ok
+  apply Chiral.Packed.cert_sound grid_valid grid_close hx hu hρ ok
   let d : ℝ := 10^16
   refine ⟨d*A,d*B,?_⟩
   intro i _ u v hw

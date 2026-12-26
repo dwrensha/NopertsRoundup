@@ -5,9 +5,8 @@ public import Nopert.Chiral.Support
 a vertex by at most 12 times the Cayley radius after clearing the
 denominator. This estimate applies even for arbitrarily small rotations. -/
 @[expose] public section
-namespace IcoChiral
-open SnubCube.FD Cayley Matrix
-open SnubCube (score)
+namespace Chiral.Packed
+open Cayley Matrix
 noncomputable section
 set_option maxHeartbeats 2500000
 
@@ -68,5 +67,5 @@ theorem displacement {ρ p q x y z : ℝ} (hρ : ρ ≤ 1) (hx : |x| ≤ ρ) (hy
   linarith only [h,mul_nonneg hm hr]
 
 end
-end IcoChiral
+end Chiral.Packed
 end

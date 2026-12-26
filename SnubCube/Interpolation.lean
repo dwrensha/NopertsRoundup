@@ -7,6 +7,7 @@ Every coefficient is linear in the seed and separately affine in each
 of the five chart coordinates. -/
 @[expose] public section
 namespace SnubCube.Contact
+open Chiral
 open FD
 noncomputable section
 set_option maxHeartbeats 4000000

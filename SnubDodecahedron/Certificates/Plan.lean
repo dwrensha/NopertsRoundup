@@ -1,8 +1,8 @@
 module
 public import SnubDodecahedron.Grid
 public meta import SnubDodecahedron.Grid
-public import Nopert.Chiral.Load
-public meta import Nopert.Chiral.Load
+public import Nopert.Icosahedral.Chiral.Load
+public meta import Nopert.Icosahedral.Chiral.Load
 namespace SnubDodecahedron
 public meta def job : IcoChiral.Job := ⟨grid, ``grid, `SnubDodecahedron, #[
   "S2 S3 S4 S1 S0 W0 W1 W2 S1 S0 S2 S3 W3 S4 W4 W5 S3 W6 S4 S1 W7 W8 W9 S2 S3 W10 W11 S3 W12 W13 S0 S2 S3 W14 S4 S1 W15 W7 W5 S3 W2 S4 S1 S0 S4 W14 S1 W10 W12 W6 W0 S1 S0 W7 W14 W4 W9 S4 S1 S0 S4 W15 W9 W8 S0 S4 W13 S1 S0 W11 W14 W0 W4 S1 S0 S2 S3 W12 W4 S3 S4 W6 W13 W1 S2 S3 S4 W3 W15 W2 S3 S4 W5 W14 W8 S0 S2 S3 S4 W10 W1 W4 S3 S4 W13 W8 W6 W15 S3 S4 S1 S0 W9 W15 W5 S1 S0 S2 S3 W0 W2 S3 W11 S4 W1 W7 S2 S3 W3 W14 W8 S0 S2 S3 W6 S4 S1 W12 W3 W4 S3 W0 S4 W15 W13 W7 S4 S1 S0 S4 W9 S1 W7 S0 W10 W11 W9 S0 S4 W5 S1 W1 W3 W5 S1 S0 S2 S3 S4 W5 W2 W4 S3 W0 W13 S2 S3 W6 W7 W14 S0 S2 S3 S4 W3 W12 W8 S3 W11 W10 W2",

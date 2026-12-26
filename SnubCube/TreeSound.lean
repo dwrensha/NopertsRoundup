@@ -7,6 +7,7 @@ public import SnubCube.Packed
 construction are adapted from NopertTriakisTetrahedron, FD/TreeSound. -/
 @[expose] public section
 namespace SnubCube.FD
+open Chiral
 noncomputable section
 set_option maxHeartbeats 1500000
 
@@ -47,12 +48,12 @@ theorem hole_sound {b : Box} {x : ℕ → ℝ} (h : holeOK b = true) (hx : b.InB
     ⟨hz.trans hρ.1,hρ.2.trans hz'⟩⟩
 
 theorem Tree.check_sound {t : Tree} {b : Box} {x : ℕ → ℝ}
-    (h : t.check b = true) (hx : b.InBox x) (hu : IcoChiral.UnitBox b) (hρ : 0 ≤ x 4) :
+    (h : t.check b = true) (hx : b.InBox x) (hu : Chiral.UnitBox b) (hρ : 0 ≤ x 4) :
     Good b x := by
   induction t generalizing b with
   | split i l r ihl ihr =>
     simp only [Tree.check,Bool.and_eq_true] at h
-    obtain ⟨u,v⟩ := IcoChiral.unit_split hu hx i
+    obtain ⟨u,v⟩ := Chiral.unit_split hu hx i
     rcases inBox_split hx i with hl|hr
     · exact ihl (b := (b.split i).1) h.1.2 hl u
     · exact ihr (b := (b.split i).2) h.2 hr v
@@ -78,9 +79,9 @@ theorem no_passage (hc : ∀ f < 6, Certified (rootBox f)) {p q x y z : ℝ}
     intro i hi
     interval_cases i <;> norm_num [rootBox,Box.l,Box.h,X,List.getD] <;>
       constructor <;> linarith [(abs_le.mp hu).1,(abs_le.mp hu).2,(abs_le.mp hv).1,(abs_le.mp hv).2]
-  obtain ⟨a,b,c⟩ := he X rfl rfl rfl
+  obtain ⟨a,b,c⟩ := he (rootBox f) rfl X rfl rfl rfl
   obtain ⟨t,ht⟩ := hc f hf
-  have hb : IcoChiral.UnitBox (rootBox f) := by
+  have hb : Chiral.UnitBox (rootBox f) := by
     intro i hi
     interval_cases i <;> norm_num [rootBox,Box.l,Box.h,List.getD]
   have h := Tree.check_sound ht hm hb hr hqp

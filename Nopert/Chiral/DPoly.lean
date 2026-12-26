@@ -16,7 +16,7 @@ Degrees are not fixed in advance: a list of length `m` has degree `< m` in its v
 They are used only in the soundness proof of the packed sign tests (`Kron`).
 -/
 
-namespace SnubCube.FD
+namespace Chiral
 
 /-- Polynomials in `n` variables. -/
 def DP : ℕ → Type
@@ -79,4 +79,4 @@ def affine (n i : ℕ) (lo w : ℤ) : DP n := add n (const n lo) (smul n w (X n 
 
 end DP
 
-end SnubCube.FD
+end Chiral

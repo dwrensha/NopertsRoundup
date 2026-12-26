@@ -1,4 +1,5 @@
 module
+public import Nopert.Chiral.Boxes
 public import Nopert.Chiral.Packed
 public import Nopert.Chiral.Arithmetic
 
@@ -6,9 +7,7 @@ public import Nopert.Chiral.Arithmetic
 reserve the full rounding error for distinct vertices while allowing
 exact equality for the comparison of a vertex to itself. -/
 @[expose] public section
-namespace IcoChiral
-open SnubCube.FD
-open SnubCube (score)
+namespace Chiral.Packed
 noncomputable section
 set_option maxHeartbeats 2500000
 
@@ -18,8 +17,6 @@ def delta (g : Grid) (W : Cloud) (i : ℕ) := W i - V g.vs i
 
 def Close (g : Grid) (W : Cloud) : Prop :=
   ∀ i < g.n, ∀ k, |delta g W i k| ≤ 1
-
-def UnitBox (b : Box) : Prop := ∀ i < 5, -1 ≤ (b.l i : ℝ) ∧ (b.h i : ℝ) ≤ 1
 
 def project (t : Term) (d p q : ℝ) (X : ℝ³) : ℝ :=
   (-(t.w.1:ℝ)*p-t.w.2*q)*X 0 + t.w.1*d*X 1 + t.w.2*d*X 2
@@ -48,7 +45,7 @@ theorem corner {g : Grid} {W : Cloud} (hg : Valid g) (hc : Close g W)
     project t d p q (W j - delta g W t.s) ≤ h := by
   have hw : project t d p q (V g.vs j) + (if j = t.s then 0 else 4*(mass t:ℝ)*d) ≤ h := by
     have hh := Int.cast_le (R:=ℝ) |>.mpr (test_sound hg ht hok hj)
-    simp [project,V,SnubCube.vec,castV,point] at hh ⊢
+    simp [project,V,Chiral.vec,castV,point] at hh ⊢
     split_ifs at * <;> simpa using hh
   by_cases he : j = t.s
   · subst j
@@ -112,5 +109,5 @@ theorem row_support {g : Grid} {W : Cloud} (hg : Valid g) (hc : Close g W)
   gcongr <;> first | exact hU.1 | exact hV.1
 
 end
-end IcoChiral
+end Chiral.Packed
 end

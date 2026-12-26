@@ -5,6 +5,7 @@ public import SnubCube.Geometry
 NopertTriakisTetrahedron (Apache-2.0). All 24 rotations preserve this orbit. -/
 @[expose] public section
 namespace SnubCube
+open Chiral
 open scoped Matrix
 
 abbrev SymIndex := Fin 24

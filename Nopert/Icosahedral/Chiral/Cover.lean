@@ -1,12 +1,12 @@
 module
 public import Nopert.Chiral.Leaf
-public import Nopert.Chiral.Boxes
+public import Nopert.Icosahedral.Chiral.Check
 
 /-! Cover the view chamber and the rotation cell selected by the
 icosahedral symmetries. Both are enlarged slightly to rational bounds. -/
 @[expose] public section
 namespace IcoChiral
-open SnubCube.FD
+open Chiral Chiral.Packed
 noncomputable section
 set_option maxHeartbeats 1600000
 
@@ -79,7 +79,7 @@ theorem no_passage {g : Grid} {W : Cloud} (hg : Valid g) (hc : Close g W)
   have hb : UnitBox (root f) := by
     intro i hi
     interval_cases i <;> norm_num [root,Box.l,Box.h,List.getD]
-  obtain ⟨hx,hy,hz⟩ := he X rfl rfl rfl
+  obtain ⟨hx,hy,hz⟩ := he (root f) rfl X rfl rfl rfl
   have eq : (root f).rR X = ![x,y,z] := by
     funext i; fin_cases i
     · exact hx

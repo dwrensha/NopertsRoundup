@@ -1,16 +1,18 @@
 module
 public import Nopert.Chiral.Check
+public import SnubCube.Check
 
 /-! Use the packed single-grid checker wherever its rounding allowance fits.
 The three-model test also handles exact ties between distinct vertices. -/
 @[expose] public section
 namespace SnubCube.FD
+open Chiral
 
 def points : List V3 := orbit 10000000000000000 18392867552141611 33829757679062375
 
-def grid : IcoChiral.Grid := ⟨points, 24,
-  IcoChiral.pack points (·.1), IcoChiral.pack points (·.2.1),
-  IcoChiral.pack points (·.2.2), IcoChiral.pack points (fun _ => 1)⟩
+def grid : Chiral.Packed.Grid := ⟨points, 24,
+  Chiral.Packed.pack points (·.1), Chiral.Packed.pack points (·.2.1),
+  Chiral.Packed.pack points (·.2.2), Chiral.Packed.pack points (fun _ => 1)⟩
 
 def holeOK (b : Box) : Bool :=
   decide (b.face = 4 ∧ 9/32 + b.h 4 ≤ b.l 0 ∧ b.h 0 ≤ 1/2 ∧
@@ -22,14 +24,14 @@ inductive Tree where
   | split (i : Nat) (l r : Tree)
   | hole
   | dom
-  | packed (rs : List IcoChiral.Row)
+  | packed (rs : List Chiral.Packed.Row)
   | cert (ts : List Term)
 
 def Tree.check (b : Box) : Tree → Bool
   | .split i l r => decide (i < 5) && l.check (b.split i).1 && r.check (b.split i).2
   | .hole => holeOK b
   | .dom => decide (b.h 0 < b.l 1)
-  | .packed rs => IcoChiral.cert grid b rs
+  | .packed rs => Chiral.Packed.cert grid b rs
   | .cert ts => certOKH b ts
 
 /-- Each piece exports only the existence of an accepted tree. -/

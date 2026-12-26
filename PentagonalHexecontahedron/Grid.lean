@@ -5,7 +5,7 @@ public import Nopert.Chiral.Check
 relative to the exact seed are proved separately in Geometry. -/
 @[expose] public section
 namespace PentagonalHexecontahedron
-open IcoChiral SnubCube.FD
+open Chiral Chiral.Packed
 
 def points : List V3 := [
   (1104657021866800, -975275109474730, 10602753166037158),
