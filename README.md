@@ -1,5 +1,14 @@
 # Noperts Roundup
 
+> **This project has moved to [Rupert.lean](https://github.com/dwrensha/Rupert.lean).**
+>
+> Rupert.lean incorporates all five negative proofs and now classifies all 31
+> Platonic, Archimedean, and Catalan solids.
+>
+> This repository is preserved for historical reference. See Rupert.lean for
+> the latest [proofs and documentation](https://github.com/dwrensha/Rupert.lean#negative-results)
+> and [benchmarks](https://github.com/dwrensha/Rupert.lean#compile-times-and-tree-sizes).
+
 Lean 4 proofs that specific convex polyhedra lack the
 [Rupert property](Nopert/Geometry/Basic.lean). For each solid, the theorem
 rules out any two rotations and planar translation that put one projection
