@@ -159,6 +159,16 @@ end
 def Box.vdeg (_ : Box) (i : ℕ) : ℕ := if i = 0 ∨ i = 1 then 1 else 0
 def Box.ldeg (_ : Box) (i : ℕ) : ℕ := if i = 2 ∨ i = 3 ∨ i = 4 then 1 else 0
 
+/-- Use the fixed packing layout once the gap degree identity is proved. -/
+theorem Ex.nonneg_gap_eq {e : Ex} {b : Box}
+    (h : ∀ i, e.deg i = b.vdeg i + 2 * b.ldeg i) :
+    e.nonnegWithDegrees gapDegree = e.nonneg := by
+  apply congrArg e.nonnegWithDegrees
+  funext i
+  rw [h]
+  simp only [gapDegree, Box.vdeg, Box.ldeg]
+  split_ifs <;> omega
+
 def mix (a b c d u v : ℝ) : ℝ :=
   ((1-u)*a+u*b)*(1-v) + ((1-u)*c+u*d)*v
 

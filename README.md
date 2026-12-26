@@ -48,11 +48,11 @@ To check a single solid, run `lake build` with its target name, for example
 
 | Solid | Compile time | Global nodes | Global leaves | Max depth | Local checks | Tree bytes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Rhombicosidodecahedron | 1 min 43 s | 39,602 | 19,804 | 46 | 7,936 leaves | 146,479 |
-| Deltoidal hexecontahedron | 3 min 3 s | 48,384 | 24,195 | 50 | 6,825 leaves | 173,252 |
-| Snub cube | 1 min 18 s | 25,388 | 12,697 | 36 | 39 blocks | 765,827 |
-| Snub dodecahedron | 2 min 0 s | 41,564 | 20,785 | 37 | None | 1,422,161 |
-| Pentagonal hexecontahedron | 2 min 27 s | 62,496 | 31,251 | 28 | None | 2,176,160 |
+| Rhombicosidodecahedron | 1 min 22 s | 39,602 | 19,804 | 46 | 7,936 leaves | 146,479 |
+| Deltoidal hexecontahedron | 2 min 9 s | 48,384 | 24,195 | 50 | 6,825 leaves | 173,252 |
+| Snub cube | 48 s | 25,388 | 12,697 | 36 | 39 blocks | 765,827 |
+| Snub dodecahedron | 59 s | 41,564 | 20,785 | 37 | None | 1,422,161 |
+| Pentagonal hexecontahedron | 1 min 39 s | 62,496 | 31,251 | 28 | None | 2,176,160 |
 
 Each solid has six global binary trees. Nodes include splits and leaves.
 Depth counts splits from a root. Local checks are counted once even when
@@ -70,38 +70,22 @@ directly in the trees, which takes more bytes per leaf.
 Run [`python3 scripts/tree_stats.py`](scripts/tree_stats.py) to reproduce
 the counts from the Lean sources.
 
-Times are wall-clock measurements on a Ryzen 9 5950X with 16 logical CPUs
-available, using Lean 4.36.0 and cached Mathlib. The initial
-`lake build Nopert` took 38 s and is excluded from each run. The RID
-time includes building the RID vertex table and geometry.
-These measurements predate the module reorganization. The snub cube and
-snub dodecahedron times each include the packed checker, which now builds
-with `lake build Nopert`. The pentagonal hexecontahedron reuses the snub
-dodecahedron geometry.
+Times are wall-clock measurements rounded to the nearest second, using
+Lean 4.37.1 and cached Mathlib on a Ryzen 9 5950X with 16 logical CPUs
+available. The shared library, including the packed checker, took
+35 s to build. The table excludes that time. The pentagonal
+hexecontahedron reuses the snub dodecahedron geometry built in the
+preceding step.
 
-For the deltoidal hexecontahedron and RID, either target can be timed
-directly after building `Nopert` in a fresh build directory.
+To reproduce the measurements, start with a fresh project build directory
+and run the targets in order.
 
 ```sh
 lake exe cache get
-lake build Nopert
+time lake build Nopert
 time lake build DeltoidalHexecontahedron
 time lake build Rhombicosidodecahedron
-```
-
-For the snub cube, run
-
-```sh
-lake exe cache get
-lake build Nopert
 time lake build SnubCube
-```
-
-For the snub dodecahedron and its dual, run
-
-```sh
-lake exe cache get
-lake build Nopert
 time lake build SnubDodecahedron
 time lake build PentagonalHexecontahedron
 ```

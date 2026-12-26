@@ -27,7 +27,7 @@ def models : List (List V3) :=
 def certOKH (b : Box) (ts : List Term) : Bool :=
   !ts.isEmpty && ts.all (fun t => t.w ≠ (0,0) ∧ t.s < 24) &&
   ((ts.map (·.w.1)).sum == 0) && ((ts.map (·.w.2)).sum == 0) &&
-  models.all fun vs => (gapE b ts vs).nonneg
+  models.all fun vs => (gapE b ts vs).nonnegWithDegrees gapDegree
 
 def rootBox (f : ℕ) : Box :=
   ⟨f, [0,0,-1,-1,0], [1,1,1,1,27/64]⟩

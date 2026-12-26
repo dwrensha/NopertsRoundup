@@ -65,7 +65,8 @@ theorem interpolated (p q x y z : ℝ) (ts : List Term) (j : Term → Fin 24)
 theorem cert_sound {B : Box} {ts : List Term} (hok : certOKH B ts = true)
     {X : ℕ → ℝ} (hx : B.InBox X) :
     ¬ Passage (X 0) (X 1) (B.rR X 0) (B.rR X 1) (B.rR X 2) := by
-  simp only [certOKH,Bool.and_eq_true,Bool.not_eq_true',List.isEmpty_eq_false_iff,
+  have hgap (vs : List V3) := Ex.nonneg_gap_eq (deg_gapE B ts vs)
+  simp only [certOKH,hgap,Bool.and_eq_true,Bool.not_eq_true',List.isEmpty_eq_false_iff,
     List.all_eq_true,decide_eq_true_eq,beq_iff_eq] at hok
   obtain ⟨⟨⟨⟨hne,ht⟩,hu⟩,hv⟩,hc⟩ := hok
   rintro ⟨A,D,h⟩

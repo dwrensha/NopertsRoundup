@@ -109,14 +109,21 @@ def nnK (T H n : ℕ) (ds : ℕ → ℕ) (u : ℕ) : Bool :=
 def Ex.bias (e : Ex) : ℕ :=
   if e.nrm < 2^127 then 2^127 else 2^(e.nrm.log2 + 1)
 
-/-- All coefficients of the polynomial `e` are `≥ 0`: with `H > Σ |coefficients|` and `T = 2H`,
-the packed value plus `H` in every digit has all its digits `≥ H`. -/
-def Ex.nonneg (e : Ex) : Bool :=
+/-- Test the sign bits of the packed coefficients. The supplied degrees
+must bound the degrees of the expression so that distinct monomials occupy
+distinct digits. -/
+def Ex.nonnegWithDegrees (e : Ex) (ds : ℕ → ℕ) : Bool :=
   let H := e.bias
   let T := 2 * H
-  let ds := fun i => e.deg i
   let u := e.val (kron T 5 ds) + (offK T H 5 ds : ℕ)
   decide (0 ≤ u) && nnK T H 5 ds u.toNat
+
+/-- Check coefficient nonnegativity using the degrees computed from the expression. -/
+def Ex.nonneg (e : Ex) : Bool := e.nonnegWithDegrees (fun i => e.deg i)
+
+/-- Both gap formulas are linear in each view variable and quadratic in
+each rotation variable. Use the same 108 digits at every leaf. -/
+def gapDegree (i : ℕ) : ℕ := if i < 2 then 1 else if i < 5 then 2 else 0
 
 abbrev E3 := Ex × Ex × Ex
 

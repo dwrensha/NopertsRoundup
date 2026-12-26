@@ -106,6 +106,7 @@ theorem cert_sound (hg : Valid g) (hc : Close g W) (hx : b.InBox X) (hu : UnitBo
       gform (d*p) (d*q) d 1 x y z a b U =
       d*gform p q 1 1 x y z a b 0 - cayleyDenom x y z * U := by
     unfold gform cayleyDenom; ring
+  rw [Ex.nonneg_gap_eq (deg_gap g b rs)] at hp
   have hg' := gap_nonneg hp hx
   rw [he,inner_sum] at hg'
   simp only [Int.cast_zero,zero_mul,zero_add] at hneg

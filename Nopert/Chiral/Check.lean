@@ -70,7 +70,7 @@ def gap (g : Grid) (b : Box) (rs : List Row) : Ex :=
 def cert (g : Grid) (b : Box) (rs : List Row) : Bool :=
   !rs.isEmpty && rs.all (rowOK g b) &&
   ((rs.map (fun r => r.term.w.1)).sum == 0) && ((rs.map (fun r => r.term.w.2)).sum == 0) &&
-  (gap g b rs).nonneg
+  (gap g b rs).nonnegWithDegrees gapDegree
 
 end Chiral.Packed
 end

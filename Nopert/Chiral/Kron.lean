@@ -571,7 +571,7 @@ theorem Ex.small_poly (e : Ex) {H : ℕ} (h : e.nrm < H) : small H 5 e.poly :=
   small_of_norm1 _ 5 _ (e.norm1_poly.trans_lt h)
 
 theorem Ex.nonnegC_of_nonneg {e : Ex} (he : e.nonneg = true) : nonnegC 5 e.poly := by
-  simp only [Ex.nonneg, Bool.and_eq_true, decide_eq_true_eq] at he
+  simp only [Ex.nonneg, Ex.nonnegWithDegrees, Bool.and_eq_true, decide_eq_true_eq] at he
   have h := he.2
   rw [← e.dig_eq e.lt_bias, Int.toNat_natCast] at h
   exact nnK_dig rfl e.bias_pos e.base_pow 5 _ _ e.degLE_poly (e.small_poly e.lt_bias) h
